@@ -70,3 +70,115 @@ export interface ImportBatchRecord {
   wordIds: string[];
   count: number;
 }
+
+export type ExamType = 'VSTEP' | 'TOEIC';
+export type ExamSkill = 'listening' | 'reading' | 'writing' | 'speaking';
+
+export interface ExamMcqQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+export interface ExamListeningSection {
+  id: string;
+  title: string;
+  instruction: string;
+  transcript: string;
+  audioUrl?: string;
+  questions: ExamMcqQuestion[];
+}
+
+export interface ExamReadingPassage {
+  id: string;
+  title: string;
+  content: string;
+  questions: ExamMcqQuestion[];
+}
+
+export interface ExamWritingTask {
+  id: string;
+  title: string;
+  minWords: number;
+  prompt: string;
+  tips?: string;
+}
+
+export interface ExamSpeakingTask {
+  id: string;
+  title: string;
+  prepSeconds: number;
+  speakSeconds: number;
+  prompt: string;
+  bullets?: string[];
+}
+
+export interface MockExam {
+  id: string;
+  title: string;
+  type: ExamType;
+  year: string;
+  description: string;
+  isCustom?: boolean;
+  listening: {
+    durationMinutes: number;
+    sections: ExamListeningSection[];
+  };
+  reading: {
+    durationMinutes: number;
+    passages: ExamReadingPassage[];
+  };
+  writing: {
+    durationMinutes: number;
+    tasks: ExamWritingTask[];
+  };
+  speaking: {
+    durationMinutes: number;
+    tasks: ExamSpeakingTask[];
+  };
+}
+
+export interface AiCriterionScore {
+  name: string;
+  score: number;
+  comment: string;
+}
+
+export interface AiCorrectionItem {
+  original: string;
+  fixed: string;
+  reason: string;
+}
+
+export interface AiSkillFeedback {
+  taskId: string;
+  score: number;
+  maxScore: number;
+  bandLevel: string;
+  overallComment: string;
+  criteria: AiCriterionScore[];
+  strengths: string[];
+  improvements: string[];
+  corrections: AiCorrectionItem[];
+  sampleUpgrade: string;
+}
+
+export interface ExamAttemptRecord {
+  id: string;
+  examId: string;
+  examTitle: string;
+  examType: ExamType;
+  skillsTaken: ExamSkill[];
+  submittedAt: number;
+  durationSeconds: number;
+  listeningCorrect: number;
+  listeningTotal: number;
+  listeningScore: number | null;
+  readingCorrect: number;
+  readingTotal: number;
+  readingScore: number | null;
+  writingAvgScore: number | null;
+  speakingAvgScore: number | null;
+}

@@ -1,0 +1,3160 @@
+[
+  {
+    "id": "vstep-01",
+    "title": "VSTEP Đề 01: Mạng xã hội, Thức ăn nhanh & Giao tiếp trực tiếp",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Bám sát đề thi VSTEP gần đây về thói quen mạng xã hội, tiêu thụ thức ăn nhanh ở giới trẻ và tầm quan trọng của giao tiếp mặt đối mặt.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v1-l1",
+          "title": "Part 1: Thông báo ngắn (Announcements)",
+          "instruction": "Nghe thông báo và chọn đáp án đúng nhất (A, B, C hoặc D).",
+          "transcript": "Attention all passengers on Express Train 204 to Da Nang. Due to track maintenance near Hue station, our departure has been moved from Platform 3 to Platform 7 and delayed by twenty-five minutes. Complimentary bottled water is available at the customer lounge near Gate B. Please keep your tickets ready for inspection.",
+          "questions": [
+            {
+              "id": "v1-lq1",
+              "question": "Why is Express Train 204 delayed?",
+              "options": [
+                "Severe weather conditions",
+                "Track maintenance near Hue",
+                "A shortage of train drivers",
+                "A technical glitch with ticketing"
+              ],
+              "answer": 1,
+              "explanation": "Thông báo nêu rõ: \"Due to track maintenance near Hue station\"."
+            },
+            {
+              "id": "v1-lq2",
+              "question": "Where should passengers go to board the train now?",
+              "options": [
+                "Platform 3",
+                "Gate B",
+                "Platform 7",
+                "The main hall"
+              ],
+              "answer": 2,
+              "explanation": "Chuyến tàu được chuyển từ Platform 3 sang Platform 7."
+            },
+            {
+              "id": "v1-lq3",
+              "question": "What is offered for free to waiting passengers?",
+              "options": [
+                "Meal vouchers",
+                "Bottled water",
+                "Seat upgrades",
+                "Local maps"
+              ],
+              "answer": 1,
+              "explanation": "Có \"Complimentary bottled water\" (nước đóng chai miễn phí) tại phòng chờ."
+            }
+          ]
+        },
+        {
+          "id": "v1-l2",
+          "title": "Part 2: Hội thoại ngắn (Conversation)",
+          "instruction": "Nghe đoạn hội thoại giữa hai sinh viên và trả lời câu hỏi.",
+          "transcript": "Mai: Hi Nam, you look exhausted. Did you stay up late again? Nam: Yeah, I was scrolling through short videos until two in the morning. I told myself I would only watch for ten minutes, and suddenly three hours were gone. Mai: That used to happen to me too. Last month I installed an app timer that locks social media after forty-five minutes a day. My sleep and focus improved immediately. Nam: That sounds practical. I will try setting a limit tonight before final exams start.",
+          "questions": [
+            {
+              "id": "v1-lq4",
+              "question": "Why is Nam tired?",
+              "options": [
+                "He worked overtime at a café",
+                "He stayed up watching short videos",
+                "He studied all night for exams",
+                "He had an early morning flight"
+              ],
+              "answer": 1,
+              "explanation": "Nam nói: \"I was scrolling through short videos until two in the morning.\""
+            },
+            {
+              "id": "v1-lq5",
+              "question": "How did Mai solve her similar problem?",
+              "options": [
+                "She deleted all her accounts",
+                "She turned off Wi-Fi at home",
+                "She used an app timer to limit daily usage",
+                "She switched to a basic phone"
+              ],
+              "answer": 2,
+              "explanation": "Mai cài \"an app timer that locks social media after forty-five minutes a day\"."
+            },
+            {
+              "id": "v1-lq6",
+              "question": "What does Nam plan to do tonight?",
+              "options": [
+                "Finish his group assignment",
+                "Set a time limit on his phone",
+                "Go to the library with Mai",
+                "Buy a new smartphone"
+              ],
+              "answer": 1,
+              "explanation": "Nam nói: \"I will try setting a limit tonight before final exams start.\""
+            }
+          ]
+        },
+        {
+          "id": "v1-l3",
+          "title": "Part 3: Bài giảng ngắn (Mini Lecture)",
+          "instruction": "Nghe bài nói về thói quen ăn uống hiện đại và trả lời câu hỏi.",
+          "transcript": "Good morning everyone. Today we will examine why fast food consumption has surged among university students over the past decade. While many assume taste is the primary driver, recent surveys show that convenience and affordable pricing rank higher. Students balancing part-time jobs and tight study schedules often lack time to cook balanced meals. However, nutritionists warn that regular intake of high-sodium, high-calorie meals increases the risk of obesity and fatigue. Universities can help by offering affordable, fresh salad bars and quick healthy bowls on campus.",
+          "questions": [
+            {
+              "id": "v1-lq7",
+              "question": "According to recent surveys, what are the top reasons students eat fast food?",
+              "options": [
+                "Peer pressure and social media ads",
+                "Convenience and affordable prices",
+                "Lack of cooking appliances",
+                "Better flavor than home cooking"
+              ],
+              "answer": 1,
+              "explanation": "Bài giảng nêu: \"convenience and affordable pricing rank higher\"."
+            },
+            {
+              "id": "v1-lq8",
+              "question": "What health risks are mentioned by nutritionists?",
+              "options": [
+                "Insomnia and allergies",
+                "Obesity and fatigue",
+                "Headaches and eye strain",
+                "Malnutrition and colds"
+              ],
+              "answer": 1,
+              "explanation": "Chuyên gia dinh dưỡng cảnh báo nguy cơ \"obesity and fatigue\"."
+            },
+            {
+              "id": "v1-lq9",
+              "question": "What solution does the speaker suggest for universities?",
+              "options": [
+                "Banning fast food near campuses",
+                "Teaching mandatory cooking classes",
+                "Providing affordable healthy meal options on campus",
+                "Extending lunch breaks by an hour"
+              ],
+              "answer": 2,
+              "explanation": "Diễn giả đề xuất: \"offering affordable, fresh salad bars and quick healthy bowls on campus\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v1-r1",
+          "title": "Passage 1: The Paradox of Having Hundreds of Online Friends",
+          "content": "In the digital age, it is common for young adults to maintain lists of hundreds or even thousands of friends on social networking platforms. At first glance, this hyper-connectivity seems to guarantee a rich social life. Platforms allow users to keep in touch with former classmates, join interest-based communities, and share milestones effortlessly across time zones.\n\nHowever, sociologists have observed an unexpected paradox: higher numbers of online connections do not necessarily reduce feelings of loneliness. Research indicates that the human brain can only sustain meaningful, reciprocal relationships with roughly 150 people, and truly close emotional bonds with about five. When users spend hours passively scrolling through curated highlights of acquaintances, they often experience social comparison and anxiety rather than genuine belonging.\n\nExperts emphasize that social media itself is not inherently harmful; rather, the way people engage with it determines its impact. Active interaction—such as messaging a close friend directly or organizing an in-person meetup—tends to strengthen well-being, whereas passive consumption often undermines it.",
+          "questions": [
+            {
+              "id": "v1-rq1",
+              "question": "What is the main idea of the passage?",
+              "options": [
+                "Social media should be banned for young adults",
+                "Having many online friends does not automatically prevent loneliness",
+                "People can easily maintain 1,000 close friendships online",
+                "Older generations use social media better than youth"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2 nêu rõ nghịch lý: số lượng kết nối online lớn không đồng nghĩa giảm cô đơn."
+            },
+            {
+              "id": "v1-rq2",
+              "question": "The word \"curated\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "randomly uploaded",
+                "carefully selected",
+                "completely fake",
+                "scientifically tested"
+              ],
+              "answer": 1,
+              "explanation": "\"Curated highlights\" là những khoảnh khắc đẹp được chọn lọc kỹ lưỡng."
+            },
+            {
+              "id": "v1-rq3",
+              "question": "According to experts, which type of online behavior improves well-being?",
+              "options": [
+                "Passively scrolling through feeds",
+                "Comparing lifestyles with acquaintances",
+                "Messaging close friends or planning real meetups",
+                "Adding as many followers as possible"
+              ],
+              "answer": 2,
+              "explanation": "Đoạn 3: tương tác chủ động như nhắn tin trực tiếp hoặc hẹn gặp ngoài đời giúp tăng sức khỏe tinh thần."
+            },
+            {
+              "id": "v1-rq4",
+              "question": "Approximately how many truly close emotional bonds can a person maintain?",
+              "options": [
+                "Five",
+                "Fifty",
+                "One hundred fifty",
+                "One thousand"
+              ],
+              "answer": 0,
+              "explanation": "Đoạn 2 nêu rõ: \"truly close emotional bonds with about five\"."
+            }
+          ]
+        },
+        {
+          "id": "v1-r2",
+          "title": "Passage 2: Why Face-to-Face Communication Still Matters",
+          "content": "Despite the convenience of instant messaging and video calls, face-to-face communication remains irreplaceable in both personal and professional contexts. Psychologists estimate that more than half of human communication is nonverbal, conveyed through subtle facial expressions, posture, eye contact, and tone of voice. Text messages strip away these cues, frequently leading to misunderstandings.\n\nIn the workplace, brief in-person conversations often spark creative solutions that formal emails fail to generate. Teams that meet regularly build higher levels of trust and resolve conflicts faster. While remote tools are indispensable for global collaboration, organizations increasingly recognize that balancing digital efficiency with real human presence yields the strongest results.",
+          "questions": [
+            {
+              "id": "v1-rq5",
+              "question": "Why do text messages often cause misunderstandings?",
+              "options": [
+                "They are too slow to deliver",
+                "They lack nonverbal cues like tone and facial expressions",
+                "People rarely read them carefully",
+                "They cannot be used in workplaces"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: \"Text messages strip away these cues, frequently leading to misunderstandings.\""
+            },
+            {
+              "id": "v1-rq6",
+              "question": "What benefit of in-person workplace chats is mentioned?",
+              "options": [
+                "They eliminate the need for emails",
+                "They spark creativity and build trust",
+                "They reduce office rent costs",
+                "They shorten working hours"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2 nêu: \"spark creative solutions\" và \"build higher levels of trust\"."
+            },
+            {
+              "id": "v1-rq7",
+              "question": "The word \"indispensable\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "unnecessary",
+                "essential",
+                "expensive",
+                "outdated"
+              ],
+              "answer": 1,
+              "explanation": "\"Indispensable\" = không thể thiếu = essential."
+            },
+            {
+              "id": "v1-rq8",
+              "question": "What is the author's conclusion about communication tools?",
+              "options": [
+                "Companies should stop using remote tools",
+                "Combining digital tools with face-to-face interaction works best",
+                "Video calls are identical to meeting in person",
+                "Emails are better for resolving conflicts"
+              ],
+              "answer": 1,
+              "explanation": "Câu cuối: cân bằng hiệu quả số với sự hiện diện trực tiếp mang lại kết quả tốt nhất."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v1-w1",
+          "title": "Task 1: Viết Email phản hồi bạn (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "You received an email from your English friend, Alex, asking about your social media habits. Write a reply email to Alex answering:\n- Which social media platforms do you use most often and how much time do you spend on them?\n- What are the benefits you get from using social media?\n- Do you think social media has any negative effects on your daily life?",
+          "tips": "Dùng văn phong thân mật (Dear Alex, ... Best wishes,), trả lời đủ cả 3 ý và dùng từ nối tự nhiên."
+        },
+        {
+          "id": "v1-w2",
+          "title": "Task 2: Viết bài luận (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Nowadays, fast food consumption is increasing rapidly among young people, leading to serious health concerns.\nWrite an essay to discuss the main causes of this trend and suggest practical solutions to address the problem.",
+          "tips": "Bố cục 4 đoạn chuẩn VSTEP: Mở bài (paraphrase + thesis), Thân bài 1 (Nguyên nhân), Thân bài 2 (Giải pháp), Kết bài."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v1-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about your weekend activities and social media.\n1. What do you usually do on weekends to relax?\n2. Which social media platform do you use the most? Why?\n3. Do you prefer chatting with friends online or meeting them face-to-face?",
+          "bullets": [
+            "Trả lời trực tiếp + mở rộng 2–3 câu cho mỗi câu hỏi",
+            "Dùng ví dụ thực tế của bản thân"
+          ]
+        },
+        {
+          "id": "v1-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "Your university club wants to organize an event to help students reduce screen time and connect in person. Three options are suggested:\n1. A weekend hiking trip\n2. A board game night on campus\n3. A cooking workshop\nWhich option do you think is the best choice? Explain why and say why you do not choose the other two.",
+          "bullets": [
+            "Nêu rõ lựa chọn tốt nhất ngay câu đầu",
+            "Đưa 2 lý do ủng hộ lựa chọn đó",
+            "Nêu lý do từ chối 2 phương án còn lại"
+          ]
+        },
+        {
+          "id": "v1-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Face-to-face communication plays a vital role in modern life.\nDevelop the topic using the suggested ideas and your own ideas, then answer: \"Will online communication ever completely replace face-to-face interaction?\"",
+          "bullets": [
+            "Builds deeper trust and empathy",
+            "Prevents misunderstandings through body language",
+            "Improves teamwork and social skills",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-02",
+    "title": "VSTEP Đề 02: Giáo dục trực tuyến, Tư duy phản biện & Hoạt động ngoại khóa",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Tập trung vào nhóm chủ đề Giáo dục cực hot trong VSTEP: E-learning, kỹ năng tư duy phản biện và chọn khóa học ngoại khóa.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v2-l1",
+          "title": "Part 1: Thông báo trường đại học",
+          "instruction": "Nghe thông báo từ thư viện trường và chọn đáp án đúng.",
+          "transcript": "Welcome to the University Central Library orientation. Starting this semester, the third floor is designated as a silent study zone where phone calls and group discussions are strictly prohibited. Group study rooms on the second floor can be reserved online up to three days in advance using your student ID. Please note that late returns incur a fine of ten thousand dong per day.",
+          "questions": [
+            {
+              "id": "v2-lq1",
+              "question": "What is NOT allowed on the third floor?",
+              "options": [
+                "Bringing laptops",
+                "Group discussions and phone calls",
+                "Borrowing textbooks",
+                "Reading quietly"
+              ],
+              "answer": 1,
+              "explanation": "Tầng 3 là khu vực yên tĩnh tuyệt đối, cấm gọi điện và thảo luận nhóm."
+            },
+            {
+              "id": "v2-lq2",
+              "question": "How far in advance can students book a group study room?",
+              "options": [
+                "One day",
+                "Two days",
+                "Three days",
+                "One week"
+              ],
+              "answer": 2,
+              "explanation": "\"reserved online up to three days in advance\"."
+            },
+            {
+              "id": "v2-lq3",
+              "question": "What happens if a student returns a book late?",
+              "options": [
+                "Their card is suspended",
+                "They pay a daily fine",
+                "They must attend orientation again",
+                "They lose online booking access"
+              ],
+              "answer": 1,
+              "explanation": "Trả trễ bị phạt \"ten thousand dong per day\"."
+            }
+          ]
+        },
+        {
+          "id": "v2-l2",
+          "title": "Part 2: Hội thoại chọn khóa học",
+          "instruction": "Nghe hai sinh viên thảo luận về việc đăng ký học trực tuyến.",
+          "transcript": "Linh: Are you taking Professor Tran's statistics class online or in person this term? Huy: I signed up for the online section because I have a part-time internship three afternoons a week. Recorded lectures let me review tough formulas at my own pace. Linh: That makes sense, though I prefer attending in person so I can ask questions immediately and stay motivated with classmates.",
+          "questions": [
+            {
+              "id": "v2-lq4",
+              "question": "Why did Huy choose the online statistics class?",
+              "options": [
+                "It has lower tuition fees",
+                "He has a part-time internship",
+                "The classroom is too far away",
+                "He dislikes group projects"
+              ],
+              "answer": 1,
+              "explanation": "Huy nói: \"because I have a part-time internship three afternoons a week\"."
+            },
+            {
+              "id": "v2-lq5",
+              "question": "What benefit of online lectures does Huy mention?",
+              "options": [
+                "Shorter exams",
+                "No homework",
+                "Reviewing difficult parts at his own pace",
+                "Automatic attendance"
+              ],
+              "answer": 2,
+              "explanation": "\"Recorded lectures let me review tough formulas at my own pace.\""
+            },
+            {
+              "id": "v2-lq6",
+              "question": "Why does Linh prefer in-person classes?",
+              "options": [
+                "She wants immediate Q&A and motivation from peers",
+                "Her internet connection is slow",
+                "Online classes are already full",
+                "She needs lab equipment"
+              ],
+              "answer": 0,
+              "explanation": "Linh thích hỏi ngay lập tức và giữ động lực cùng bạn học."
+            }
+          ]
+        },
+        {
+          "id": "v2-l3",
+          "title": "Part 3: Bài nói về Tư duy phản biện",
+          "instruction": "Nghe chuyên gia giáo dục chia sẻ về Critical Thinking.",
+          "transcript": "In an era where information is just one click away, memorizing facts is no longer enough to succeed. Employers increasingly value critical thinking—the ability to evaluate evidence, question assumptions, and solve unfamiliar problems. To foster this skill, schools are shifting away from rote learning toward project-based assignments and open classroom debates. When students defend an argument using credible data, they become independent thinkers rather than passive listeners.",
+          "questions": [
+            {
+              "id": "v2-lq7",
+              "question": "Why is memorizing facts no longer sufficient today?",
+              "options": [
+                "Exams no longer test knowledge",
+                "Information is instantly accessible online",
+                "Textbooks are outdated",
+                "Students prefer watching videos"
+              ],
+              "answer": 1,
+              "explanation": "\"In an era where information is just one click away, memorizing facts is no longer enough.\""
+            },
+            {
+              "id": "v2-lq8",
+              "question": "How are schools encouraging critical thinking?",
+              "options": [
+                "By increasing multiple-choice tests",
+                "Through project-based tasks and classroom debates",
+                "By assigning longer textbooks",
+                "By reducing extracurricular clubs"
+              ],
+              "answer": 1,
+              "explanation": "Trường học chuyển từ học vẹt sang \"project-based assignments and open classroom debates\"."
+            },
+            {
+              "id": "v2-lq9",
+              "question": "What is the ultimate goal of this teaching shift?",
+              "options": [
+                "Faster grading for teachers",
+                "Higher attendance rates",
+                "Developing independent thinkers",
+                "Lowering education costs"
+              ],
+              "answer": 2,
+              "explanation": "\"they become independent thinkers rather than passive listeners\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v2-r1",
+          "title": "Passage 1: The Rise of Blended Learning in Higher Education",
+          "content": "Over the past few years, blended learning—which combines traditional face-to-face instruction with online digital modules—has emerged as a dominant model in universities worldwide. Unlike purely remote courses, which sometimes suffer from high dropout rates due to isolation, blended programs preserve campus interaction while giving learners flexibility.\n\nIn a typical blended course, students watch short theoretical lectures at home and use classroom hours for workshops, case studies, and direct mentorship. Educators report that this \"flipped\" structure boosts comprehension because students arrive prepared with specific questions. Nevertheless, successful implementation requires reliable internet access and strong self-discipline from learners.",
+          "questions": [
+            {
+              "id": "v2-rq1",
+              "question": "What is blended learning?",
+              "options": [
+                "Studying two majors simultaneously",
+                "Combining in-person classes with online learning",
+                "Learning exclusively through mobile apps",
+                "Replacing teachers with AI tutors"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1 định nghĩa blended learning kết hợp học trực tiếp và mô-đun trực tuyến."
+            },
+            {
+              "id": "v2-rq2",
+              "question": "Why do purely remote courses sometimes have high dropout rates?",
+              "options": [
+                "They are more expensive",
+                "Students can feel isolated",
+                "They lack video materials",
+                "Exams are harder"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: \"high dropout rates due to isolation\"."
+            },
+            {
+              "id": "v2-rq3",
+              "question": "How is classroom time mainly spent in a flipped blended course?",
+              "options": [
+                "Watching recorded videos",
+                "Taking silent quizzes",
+                "Workshops, case studies, and direct mentorship",
+                "Copying notes from slides"
+              ],
+              "answer": 2,
+              "explanation": "Đoạn 2: dùng giờ trên lớp cho workshops, case studies và hướng dẫn trực tiếp."
+            },
+            {
+              "id": "v2-rq4",
+              "question": "What challenge is needed to succeed in blended learning?",
+              "options": [
+                "Reliable internet and strong self-discipline",
+                "Living inside a dormitory",
+                "Buying printed encyclopedias",
+                "Studying only at night"
+              ],
+              "answer": 0,
+              "explanation": "Câu cuối: cần mạng ổn định và tính tự giác cao."
+            }
+          ]
+        },
+        {
+          "id": "v2-r2",
+          "title": "Passage 2: Why Extracurricular Activities Matter for Career Readiness",
+          "content": "While academic grades demonstrate subject mastery, recruiters frequently look at extracurricular involvement when selecting fresh graduates. Participating in debate clubs, student councils, or volunteer campaigns teaches practical skills such as time management, leadership, and conflict resolution—qualities rarely measured on a written exam.\n\nHowever, balance is essential. Taking on too many clubs can overwhelm students and cause their academic performance to decline. Career advisors recommend choosing one or two meaningful activities aligned with personal passions rather than joining dozens solely to decorate a resume.",
+          "questions": [
+            {
+              "id": "v2-rq5",
+              "question": "Why do recruiters value extracurricular activities?",
+              "options": [
+                "They guarantee a high GPA",
+                "They show practical soft skills like leadership and teamwork",
+                "They replace university degrees",
+                "They prove students have free time"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: hoạt động ngoại khóa rèn quản lý thời gian, lãnh đạo và giải quyết xung đột."
+            },
+            {
+              "id": "v2-rq6",
+              "question": "What risk is associated with joining too many clubs?",
+              "options": [
+                "Losing friends",
+                "Overwhelming workload and lower grades",
+                "Higher tuition fees",
+                "Missing graduation"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: quá tải và khiến kết quả học tập suy giảm."
+            },
+            {
+              "id": "v2-rq7",
+              "question": "The word \"decorate\" in paragraph 2 implies:",
+              "options": [
+                "make something look superficially impressive",
+                "print in color",
+                "translate into English",
+                "submit online"
+              ],
+              "answer": 0,
+              "explanation": "Tham gia nhiều chỉ để \"làm đẹp\" CV một cách hình thức."
+            },
+            {
+              "id": "v2-rq8",
+              "question": "What do career advisors recommend?",
+              "options": [
+                "Avoiding clubs until final year",
+                "Joining at least five organizations",
+                "Focusing deeply on one or two passions",
+                "Working full-time instead of studying"
+              ],
+              "answer": 2,
+              "explanation": "Câu cuối: chọn 1–2 hoạt động ý nghĩa phù hợp đam mê."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v2-w1",
+          "title": "Task 1: Viết thư khuyên bạn chọn khóa học (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "Your foreign friend, Sarah, wants to take a short online course to improve her career skills and asks for your advice. Write an email to Sarah:\n- Recommend a useful online course or skill (e.g., English, coding, design)\n- Share your own experience with online learning\n- Give tips on how to stay focused when studying online.",
+          "tips": "Chia 3 đoạn rõ ràng, giữ giọng thân thiện và tự nhiên."
+        },
+        {
+          "id": "v2-w2",
+          "title": "Task 2: Viết luận về Giáo dục trực tuyến (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Online education is becoming increasingly popular among university students and working adults.\nDiscuss the advantages and disadvantages of online learning and give your own opinion.",
+          "tips": "Phân tích cân bằng cả lợi ích (linh hoạt, tiết kiệm chi phí) và hạn chế (thiếu tương tác, dễ xao nhãng), sau đó chốt quan điểm cá nhân."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v2-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about studying and learning English.\n1. What subject did you enjoy most in school?\n2. Do you prefer studying alone or in a group?\n3. What is the most challenging part of learning English for you?",
+          "bullets": [
+            "Đưa lý do cụ thể + ví dụ ngắn cho từng câu hỏi"
+          ]
+        },
+        {
+          "id": "v2-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "Your younger cousin wants to join an extracurricular class this summer to become more confident. Three options are available:\n1. A Public Speaking course\n2. A Painting class\n3. A Martial Arts club\nWhich option is the best choice? Explain your decision.",
+          "bullets": [
+            "Chọn 1 phương án tối ưu nhất",
+            "So sánh và nêu hạn chế của 2 phương án còn lại"
+          ]
+        },
+        {
+          "id": "v2-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Online learning brings many benefits to modern learners.\nDiscuss the topic using the ideas below, then answer: \"Can online teachers ever be as effective as classroom teachers?\"",
+          "bullets": [
+            "Flexible schedule and location",
+            "Cost-effective (saves commuting and tuition)",
+            "Access to global resources",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-03",
+    "title": "VSTEP Đề 03: Giấc ngủ, Sức khỏe cộng đồng & Lối sống lành mạnh",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Chủ đề Y tế – Sức khỏe thường xuyên xuất hiện trong VSTEP: giấc ngủ của trẻ em, lối sống ít vận động và thói quen dậy sớm.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v3-l1",
+          "title": "Part 1: Thông báo phòng khám",
+          "instruction": "Nghe tin nhắn thoại từ phòng khám và chọn đáp án đúng.",
+          "transcript": "Hello, this is a reminder from GreenCare Dental Clinic. Your annual check-up with Doctor Minh is scheduled for Thursday at 10:30 AM. Please arrive fifteen minutes early to update your insurance form. If you need to reschedule, call our reception desk at least twenty-four hours in advance to avoid a cancellation fee.",
+          "questions": [
+            {
+              "id": "v3-lq1",
+              "question": "What time should the patient arrive at the clinic?",
+              "options": [
+                "10:00 AM",
+                "10:15 AM",
+                "10:30 AM",
+                "10:45 AM"
+              ],
+              "answer": 1,
+              "explanation": "Lịch hẹn lúc 10:30 AM và cần đến sớm 15 phút → 10:15 AM."
+            },
+            {
+              "id": "v3-lq2",
+              "question": "Why should the patient arrive early?",
+              "options": [
+                "To take an X-ray",
+                "To update their insurance form",
+                "To pay in cash",
+                "To meet a new dentist"
+              ],
+              "answer": 1,
+              "explanation": "\"to update your insurance form\"."
+            },
+            {
+              "id": "v3-lq3",
+              "question": "How can the patient avoid a cancellation fee?",
+              "options": [
+                "By emailing Doctor Minh",
+                "By calling at least 24 hours before the appointment",
+                "By sending a friend instead",
+                "By paying online"
+              ],
+              "answer": 1,
+              "explanation": "Gọi lễ tân trước ít nhất 24 giờ."
+            }
+          ]
+        },
+        {
+          "id": "v3-l2",
+          "title": "Part 2: Hội thoại về tập thể dục buổi sáng",
+          "instruction": "Nghe hai đồng nghiệp nói về thói quen sống khỏe.",
+          "transcript": "Tuan: You have been so energetic lately, Hoa. Did you change your routine? Hoa: Yes! Two months ago I started waking up at 5:45 AM to jog around the park for thirty minutes before breakfast. At first it was tough, especially on rainy days, but now my afternoon headaches are completely gone. Tuan: I spend eight hours sitting at my desk every day. Maybe I should join you this weekend.",
+          "questions": [
+            {
+              "id": "v3-lq4",
+              "question": "How long does Hoa jog each morning?",
+              "options": [
+                "15 minutes",
+                "30 minutes",
+                "45 minutes",
+                "60 minutes"
+              ],
+              "answer": 1,
+              "explanation": "\"jog around the park for thirty minutes\"."
+            },
+            {
+              "id": "v3-lq5",
+              "question": "What health improvement did Hoa notice?",
+              "options": [
+                "She lost ten kilograms",
+                "Her afternoon headaches disappeared",
+                "She stopped drinking coffee",
+                "Her eyesight improved"
+              ],
+              "answer": 1,
+              "explanation": "\"now my afternoon headaches are completely gone\"."
+            },
+            {
+              "id": "v3-lq6",
+              "question": "What problem does Tuan mention about his daily routine?",
+              "options": [
+                "He works night shifts",
+                "He sits at a desk for eight hours daily",
+                "He lives far from any park",
+                "He skips breakfast"
+              ],
+              "answer": 1,
+              "explanation": "\"I spend eight hours sitting at my desk every day.\""
+            }
+          ]
+        },
+        {
+          "id": "v3-l3",
+          "title": "Part 3: Bài nói về Giấc ngủ của trẻ em",
+          "instruction": "Nghe bác sĩ nhi khoa nói về giấc ngủ và trả lời câu hỏi.",
+          "transcript": "Pediatricians emphasize that quality sleep is just as vital to a child's development as nutritious food. During deep sleep, the brain consolidates new memories and releases growth hormones. Unfortunately, exposure to blue light from tablets and smartphones right before bedtime suppresses melatonin, making it harder for children to fall asleep. Parents should establish a consistent bedtime and keep electronic devices out of bedrooms at least one hour before lights out.",
+          "questions": [
+            {
+              "id": "v3-lq7",
+              "question": "What happens during a child's deep sleep?",
+              "options": [
+                "Digestion speeds up",
+                "The brain consolidates memories and releases growth hormones",
+                "Heart rate doubles",
+                "Children burn more calories"
+              ],
+              "answer": 1,
+              "explanation": "Bài nghe nêu rõ: củng cố trí nhớ và tiết hormone tăng trưởng."
+            },
+            {
+              "id": "v3-lq8",
+              "question": "How do tablets before bedtime affect sleep?",
+              "options": [
+                "They cause nightmares",
+                "Blue light suppresses melatonin",
+                "They increase hunger",
+                "They make bedrooms too noisy"
+              ],
+              "answer": 1,
+              "explanation": "Ánh sáng xanh ức chế melatonin khiến trẻ khó ngủ."
+            },
+            {
+              "id": "v3-lq9",
+              "question": "When should screens be removed from children's bedrooms?",
+              "options": [
+                "At least one hour before sleep",
+                "Right after dinner",
+                "Only on school nights",
+                "Ten minutes before bed"
+              ],
+              "answer": 0,
+              "explanation": "\"at least one hour before lights out\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v3-r1",
+          "title": "Passage 1: The Hidden Costs of a Sedentary Lifestyle",
+          "content": "Modern conveniences—from elevators and ride-hailing apps to remote desk jobs—have dramatically reduced the amount of physical movement in our daily lives. Health researchers now warn that prolonged sitting, often called a sedentary lifestyle, poses serious long-term risks even for people who visit the gym a few times a week.\n\nSitting continuously for more than six hours slows metabolism and weakens blood circulation, raising the likelihood of heart disease, back pain, and diabetes. Fortunately, small adjustments can counteract these effects. Standing up for five minutes every hour, taking the stairs, or walking during phone calls significantly improves energy levels and cardiovascular health.",
+          "questions": [
+            {
+              "id": "v3-rq1",
+              "question": "What is a key finding about prolonged sitting?",
+              "options": [
+                "Only older people are affected",
+                "It remains risky even for occasional gym-goers",
+                "It only causes back pain",
+                "It improves focus at work"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: ngồi lâu vẫn gây rủi ro ngay cả với người thỉnh thoảng đi gym."
+            },
+            {
+              "id": "v3-rq2",
+              "question": "Which condition is NOT listed as a risk of sitting over six hours?",
+              "options": [
+                "Heart disease",
+                "Diabetes",
+                "Hearing loss",
+                "Back pain"
+              ],
+              "answer": 2,
+              "explanation": "Đoạn 2 chỉ nêu heart disease, back pain và diabetes."
+            },
+            {
+              "id": "v3-rq3",
+              "question": "The word \"counteract\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "worsen",
+                "offset",
+                "ignore",
+                "measure"
+              ],
+              "answer": 1,
+              "explanation": "\"Counteract\" = giảm trừ, bù đắp tác hại = offset."
+            },
+            {
+              "id": "v3-rq4",
+              "question": "Which simple habit is recommended by the author?",
+              "options": [
+                "Running a marathon every month",
+                "Standing up for five minutes each hour",
+                "Working lying down",
+                "Drinking energy drinks"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2 đề xuất đứng dậy 5 phút mỗi giờ, đi cầu thang bộ hoặc đi lại khi nghe điện thoại."
+            }
+          ]
+        },
+        {
+          "id": "v3-r2",
+          "title": "Passage 2: Preventive Healthcare and Public Vaccination",
+          "content": "Throughout medical history, preventive healthcare has saved far more lives than emergency treatment alone. Among preventive tools, vaccines stand out as one of the most cost-effective public health achievements. By training the immune system to recognize specific pathogens, vaccines protect not only vaccinated individuals but also vulnerable community members through herd immunity.\n\nIn addition to immunization, routine health check-ups allow doctors to detect chronic illnesses such as hypertension early, when lifestyle changes or mild medication can manage them effectively. Investing in prevention lowers national medical expenses and extends average life expectancy.",
+          "questions": [
+            {
+              "id": "v3-rq5",
+              "question": "How do vaccines protect the wider community?",
+              "options": [
+                "By replacing hospitals",
+                "Through herd immunity",
+                "By curing chronic diseases",
+                "By lowering food prices"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: bảo vệ nhóm dễ tổn thương thông qua \"herd immunity\" (miễn dịch cộng đồng)."
+            },
+            {
+              "id": "v3-rq6",
+              "question": "Why are routine check-ups valuable?",
+              "options": [
+                "They detect chronic conditions early",
+                "They are mandatory for travel",
+                "They eliminate the need for exercise",
+                "They guarantee zero side effects"
+              ],
+              "answer": 0,
+              "explanation": "Đoạn 2: giúp phát hiện sớm bệnh mạn tính như cao huyết áp."
+            },
+            {
+              "id": "v3-rq7",
+              "question": "The word \"vulnerable\" in paragraph 1 refers to people who are:",
+              "options": [
+                "financially wealthy",
+                "easily harmed or at higher risk",
+                "medically trained",
+                "physically athletic"
+              ],
+              "answer": 1,
+              "explanation": "\"Vulnerable\" = dễ bị tổn thương."
+            },
+            {
+              "id": "v3-rq8",
+              "question": "What economic benefit of preventive care is mentioned?",
+              "options": [
+                "Higher hospital profits",
+                "Lower national medical costs",
+                "More pharmaceutical jobs",
+                "Cheaper gym memberships"
+              ],
+              "answer": 1,
+              "explanation": "Câu cuối: giảm chi phí y tế quốc gia và tăng tuổi thọ trung bình."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v3-w1",
+          "title": "Task 1: Viết Email chia sẻ bí quyết sống khỏe (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "Your friend David wrote that he has been feeling stressed and sleeping poorly due to his busy job. Write an email to David:\n- Express sympathy for his situation\n- Suggest 2–3 healthy habits (exercise, sleep routine, diet)\n- Invite him to join an outdoor activity with you this weekend.",
+          "tips": "Dùng các cấu trúc gợi ý tự nhiên (Why don't you..., Have you tried + V-ing...)."
+        },
+        {
+          "id": "v3-w2",
+          "title": "Task 2: Viết luận về Sức khỏe tinh thần & Cân bằng cuộc sống (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Many people today believe that maintaining mental well-being is just as important as physical health.\nTo what extent do you agree or disagree with this statement? Give reasons and examples from your own experience.",
+          "tips": "Nêu quan điểm rõ ngay Mở bài, triển khai 2–3 luận điểm kèm ví dụ đời sống thực tế."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v3-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about health and sports.\n1. What do you do to stay healthy?\n2. Do you prefer morning workouts or evening exercise?\n3. What is the most popular sport in your country?",
+          "bullets": [
+            "Kết hợp từ vựng chủ đề sức khỏe: balanced diet, workout, relieve stress"
+          ]
+        },
+        {
+          "id": "v3-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "You want to improve your physical fitness over the next three months. Three options are suggested:\n1. Joining a gym\n2. Jogging in a local park\n3. Taking a yoga class\nWhich option is best for you? Explain why.",
+          "bullets": [
+            "So sánh về chi phí, sự tiện lợi và động lực duy trì lâu dài"
+          ]
+        },
+        {
+          "id": "v3-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Waking up early has many positive effects on our lives.\nDevelop the topic using the ideas below, then answer: \"Why do many young people struggle to wake up early today?\"",
+          "bullets": [
+            "More time for exercise and a healthy breakfast",
+            "Higher productivity and focus",
+            "Better mental mood throughout the day",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-04",
+    "title": "VSTEP Đề 04: Trí tuệ nhân tạo (AI), An ninh mạng & Công nghệ",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Chủ đề Công nghệ hiện đại: tác động của AI đến việc làm, quyền riêng tư dữ liệu và tin giả trên mạng.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v4-l1",
+          "title": "Part 1: Thông báo bảo trì hệ thống",
+          "instruction": "Nghe thông báo từ bộ phận IT và chọn đáp án đúng.",
+          "transcript": "Attention all staff members. The IT department will upgrade our email server this Saturday from 11 PM to 3 AM to strengthen cybersecurity. During this four-hour window, company email and cloud storage will be temporarily unavailable. Please save your local backups before leaving the office on Friday afternoon.",
+          "questions": [
+            {
+              "id": "v4-lq1",
+              "question": "Why is the IT department upgrading the server?",
+              "options": [
+                "To reduce electricity costs",
+                "To strengthen cybersecurity",
+                "To install a new chat app",
+                "To hire new engineers"
+              ],
+              "answer": 1,
+              "explanation": "\"to strengthen cybersecurity\"."
+            },
+            {
+              "id": "v4-lq2",
+              "question": "How long will the system be unavailable?",
+              "options": [
+                "Two hours",
+                "Three hours",
+                "Four hours",
+                "All weekend"
+              ],
+              "answer": 2,
+              "explanation": "Từ 11 PM đến 3 AM là \"four-hour window\"."
+            },
+            {
+              "id": "v4-lq3",
+              "question": "What are employees advised to do on Friday?",
+              "options": [
+                "Change their laptops",
+                "Save local backups of their work",
+                "Work from home on Saturday",
+                "Delete old emails"
+              ],
+              "answer": 1,
+              "explanation": "\"Please save your local backups before leaving the office on Friday afternoon.\""
+            }
+          ]
+        },
+        {
+          "id": "v4-l2",
+          "title": "Part 2: Hội thoại về AI trong học tập",
+          "instruction": "Nghe hai sinh viên nói về công cụ AI.",
+          "transcript": "Minh: Have you tried using AI tools to practice English speaking? Lan: Yes, I use an AI app to check my grammar and suggest better vocabulary for my essays. It gives instant feedback at midnight when no tutor is awake. Minh: True, though our professor warned us not to copy AI-generated essays because that counts as plagiarism and stops us from improving.",
+          "questions": [
+            {
+              "id": "v4-lq4",
+              "question": "How does Lan use AI for her English studies?",
+              "options": [
+                "To write entire essays for her",
+                "To check grammar and suggest vocabulary",
+                "To translate textbooks into Vietnamese",
+                "To schedule study groups"
+              ],
+              "answer": 1,
+              "explanation": "Lan dùng AI để kiểm tra ngữ pháp và gợi ý từ vựng."
+            },
+            {
+              "id": "v4-lq5",
+              "question": "What advantage of AI does Lan appreciate?",
+              "options": [
+                "It is completely offline",
+                "It provides instant feedback anytime",
+                "It grades official VSTEP exams",
+                "It replaces classroom attendance"
+              ],
+              "answer": 1,
+              "explanation": "\"gives instant feedback at midnight when no tutor is awake\"."
+            },
+            {
+              "id": "v4-lq6",
+              "question": "What did the professor warn students about?",
+              "options": [
+                "Paying for expensive apps",
+                "Copying AI-generated essays is plagiarism",
+                "Using smartphones in class",
+                "Spending too much time on grammar"
+              ],
+              "answer": 1,
+              "explanation": "Giáo sư cảnh báo sao chép bài AI viết là đạo văn (plagiarism)."
+            }
+          ]
+        },
+        {
+          "id": "v4-l3",
+          "title": "Part 3: Bài giảng về Tin giả (Misinformation)",
+          "instruction": "Nghe bài nói về cách nhận diện thông tin sai lệch trên mạng.",
+          "transcript": "With billions of posts shared daily, misinformation spreads faster than ever before. Sensational headlines are designed to trigger strong emotions like anger or fear so that users click and share without verifying the source. Media literacy experts advise a simple three-step habit: check the original author, cross-check the claim with at least two reputable news outlets, and inspect the publication date before sharing anything online.",
+          "questions": [
+            {
+              "id": "v4-lq7",
+              "question": "Why do sensational headlines spread so quickly?",
+              "options": [
+                "They are written by scientists",
+                "They trigger strong emotions that prompt quick sharing",
+                "They are always shorter than real news",
+                "They appear only on television"
+              ],
+              "answer": 1,
+              "explanation": "Tiêu đề giật gân kích thích cảm xúc mạnh khiến người dùng chia sẻ ngay không kiểm chứng."
+            },
+            {
+              "id": "v4-lq8",
+              "question": "How many reputable outlets should you cross-check a claim with?",
+              "options": [
+                "At least one",
+                "At least two",
+                "At least five",
+                "Ten"
+              ],
+              "answer": 1,
+              "explanation": "\"cross-check the claim with at least two reputable news outlets\"."
+            },
+            {
+              "id": "v4-lq9",
+              "question": "Which step is part of the experts' advice?",
+              "options": [
+                "Ignoring all online news",
+                "Checking the publication date",
+                "Commenting immediately",
+                "Blocking unknown websites"
+              ],
+              "answer": 1,
+              "explanation": "Kiểm tra tác giả gốc, đối chiếu 2 nguồn uy tín và xem ngày đăng."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v4-r1",
+          "title": "Passage 1: Artificial Intelligence and the Future of Work",
+          "content": "Artificial intelligence is rapidly reshaping industries ranging from healthcare diagnostics to customer support. By automating repetitive tasks such as data entry and basic scheduling, AI systems allow employees to devote more time to creative strategy and complex decision-making.\n\nAt the same time, economists acknowledge that automation will displace certain routine jobs. Rather than fearing technology, workers and governments must invest in lifelong learning and reskilling programs. Historically, major technological shifts—from electricity to personal computers—eliminated outdated roles while creating entirely new professions that required adaptability.",
+          "questions": [
+            {
+              "id": "v4-rq1",
+              "question": "How can AI benefit office employees?",
+              "options": [
+                "By replacing all managers",
+                "By automating repetitive tasks so staff focus on creative work",
+                "By eliminating the need for training",
+                "By shortening university degrees"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: tự động hóa việc lặp lại giúp nhân viên tập trung vào sáng tạo và chiến lược."
+            },
+            {
+              "id": "v4-rq2",
+              "question": "What solution do economists suggest for job displacement?",
+              "options": [
+                "Banning AI in factories",
+                "Investing in lifelong learning and reskilling",
+                "Reducing working hours to half",
+                "Returning to paper records"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: đầu tư vào học tập suốt đời và đào tạo lại kỹ năng."
+            },
+            {
+              "id": "v4-rq3",
+              "question": "Why does the author mention electricity and personal computers?",
+              "options": [
+                "To show technology always increases unemployment permanently",
+                "To illustrate that past innovations also created new professions",
+                "To argue AI is less important",
+                "To complain about high energy bills"
+              ],
+              "answer": 1,
+              "explanation": "Dẫn chứng lịch sử cho thấy công nghệ mới tạo ra nhiều ngành nghề mới."
+            },
+            {
+              "id": "v4-rq4",
+              "question": "The word \"displace\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "create",
+                "replace",
+                "protect",
+                "reward"
+              ],
+              "answer": 1,
+              "explanation": "\"Displace routine jobs\" = thay thế các công việc lặp lại."
+            }
+          ]
+        },
+        {
+          "id": "v4-r2",
+          "title": "Passage 2: Protecting Personal Privacy in a Connected World",
+          "content": "Every time consumers download a free app or browse an online store, algorithms collect data on their location, search history, and purchasing habits. Companies use this information to personalize recommendations and targeted advertisements. While many users appreciate tailored suggestions, privacy advocates warn that excessive data collection exposes individuals to identity theft and security breaches.\n\nSimple protective measures can significantly lower personal risk: using strong unique passwords, enabling two-factor authentication, and reviewing app permissions regularly.",
+          "questions": [
+            {
+              "id": "v4-rq5",
+              "question": "Why do companies collect user browsing data?",
+              "options": [
+                "To slow down smartphones",
+                "To personalize recommendations and ads",
+                "To delete inactive accounts",
+                "To train school teachers"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: cá nhân hóa đề xuất và quảng cáo nhắm mục tiêu."
+            },
+            {
+              "id": "v4-rq6",
+              "question": "What danger do privacy advocates highlight?",
+              "options": [
+                "Slower Wi-Fi speeds",
+                "Identity theft and security breaches",
+                "Higher phone battery prices",
+                "Fewer free apps"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: nguy cơ đánh cắp danh tính và rò rỉ dữ liệu."
+            },
+            {
+              "id": "v4-rq7",
+              "question": "Which is NOT mentioned as a protective measure?",
+              "options": [
+                "Using unique passwords",
+                "Enabling two-factor authentication",
+                "Reviewing app permissions",
+                "Buying a new phone every year"
+              ],
+              "answer": 3,
+              "explanation": "Đoạn 2 chỉ nêu mật khẩu mạnh, xác thực 2 lớp và kiểm tra quyền ứng dụng."
+            },
+            {
+              "id": "v4-rq8",
+              "question": "The word \"tailored\" in paragraph 1 means:",
+              "options": [
+                "customized",
+                "random",
+                "outdated",
+                "public"
+              ],
+              "answer": 0,
+              "explanation": "\"Tailored suggestions\" = gợi ý được cá nhân hóa (customized)."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v4-w1",
+          "title": "Task 1: Viết Email giới thiệu ứng dụng học tập (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "Your pen pal, Tom, wants to know what technology or mobile app helps you most in your daily life. Write an email to Tom:\n- Name the app or device you use most\n- Explain its main features and why you like it\n- Mention one drawback or tip when using it.",
+          "tips": "Dùng từ vựng chủ đề công nghệ: user-friendly, convenient, screen time."
+        },
+        {
+          "id": "v4-w2",
+          "title": "Task 2: Viết luận về Trí tuệ nhân tạo trong giáo dục (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Artificial intelligence tools are increasingly used by students to assist with homework and language learning.\nDo the advantages of using AI in education outweigh the disadvantages?",
+          "tips": "Nêu rõ lập trường \"outweigh\" hay không, so sánh 2 mặt và giải thích cách sử dụng AI có trách nhiệm."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v4-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about technology and smartphones.\n1. How many hours a day do you usually spend on your smartphone?\n2. What apps can you not live without?\n3. Do you think children should own smartphones at a young age?",
+          "bullets": [
+            "Trả lời rõ ràng, có lý do và ví dụ ngắn"
+          ]
+        },
+        {
+          "id": "v4-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "You received a scholarship bonus and want to buy a new tech device for studying. Three options are considered:\n1. A lightweight laptop\n2. A tablet with a stylus\n3. A high-end smartphone\nWhich device is the best choice for a university student? Explain why.",
+          "bullets": [
+            "So sánh sự tiện dụng cho viết luận, làm slide, đọc tài liệu và giá cả"
+          ]
+        },
+        {
+          "id": "v4-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Technology has greatly improved the quality of modern life.\nDevelop the topic using the ideas below, then answer: \"What negative impact of technology worries you the most?\"",
+          "bullets": [
+            "Faster global communication",
+            "Easier access to education and information",
+            "Higher efficiency at work",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-05",
+    "title": "VSTEP Đề 05: Biến đổi khí hậu, Môi trường & Lối sống xanh",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Chủ đề Môi trường trọng tâm VSTEP: rác thải nhựa, năng lượng tái tạo và du lịch sinh thái.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v5-l1",
+          "title": "Part 1: Thông báo ngày hội tái chế",
+          "instruction": "Nghe thông báo cộng đồng và chọn đáp án đúng.",
+          "transcript": "Join us this Sunday morning from 8 AM to noon at Youth Park for our monthly Green Exchange Day. Residents can bring clean plastic bottles, old newspapers, and used batteries in exchange for potted plants or reusable canvas bags. Volunteers will also host a short workshop at 10 AM on sorting household waste properly.",
+          "questions": [
+            {
+              "id": "v5-lq1",
+              "question": "What can residents receive in exchange for recyclable items?",
+              "options": [
+                "Cash vouchers",
+                "Potted plants or canvas bags",
+                "Free bus tickets",
+                "Organic vegetables"
+              ],
+              "answer": 1,
+              "explanation": "\"in exchange for potted plants or reusable canvas bags\"."
+            },
+            {
+              "id": "v5-lq2",
+              "question": "What happens at 10 AM during the event?",
+              "options": [
+                "A tree-planting contest",
+                "A workshop on sorting household waste",
+                "A live concert",
+                "A park clean-up"
+              ],
+              "answer": 1,
+              "explanation": "Lúc 10 giờ sáng có hội thảo phân loại rác sinh hoạt."
+            },
+            {
+              "id": "v5-lq3",
+              "question": "How often is Green Exchange Day held?",
+              "options": [
+                "Weekly",
+                "Monthly",
+                "Quarterly",
+                "Annually"
+              ],
+              "answer": 1,
+              "explanation": "\"our monthly Green Exchange Day\"."
+            }
+          ]
+        },
+        {
+          "id": "v5-l2",
+          "title": "Part 2: Hội thoại về giảm rác thải nhựa",
+          "instruction": "Nghe cuộc trò chuyện tại quán cà phê.",
+          "transcript": "An: I love that this café gives a five-thousand-dong discount if you bring your own tumbler. Binh: Me too! I used to throw away two plastic cups every single day. Now I keep a stainless steel bottle in my backpack everywhere I go. An: Small habits like that really add up when thousands of people do them.",
+          "questions": [
+            {
+              "id": "v5-lq4",
+              "question": "What incentive does the café offer?",
+              "options": [
+                "Free pastries",
+                "A discount for bringing a personal tumbler",
+                "Double loyalty points",
+                "Free Wi-Fi upgrades"
+              ],
+              "answer": 1,
+              "explanation": "Quán giảm 5.000 đồng nếu mang bình cá nhân."
+            },
+            {
+              "id": "v5-lq5",
+              "question": "How many plastic cups did Binh use daily in the past?",
+              "options": [
+                "One",
+                "Two",
+                "Three",
+                "Five"
+              ],
+              "answer": 1,
+              "explanation": "\"I used to throw away two plastic cups every single day.\""
+            },
+            {
+              "id": "v5-lq6",
+              "question": "What is An's attitude toward individual green habits?",
+              "options": [
+                "They are too small to matter",
+                "They make a big impact when practiced widely",
+                "They are too expensive",
+                "Only governments can solve pollution"
+              ],
+              "answer": 1,
+              "explanation": "\"Small habits like that really add up when thousands of people do them.\""
+            }
+          ]
+        },
+        {
+          "id": "v5-l3",
+          "title": "Part 3: Bài nói về Du lịch sinh thái",
+          "instruction": "Nghe bài giảng về Ecotourism và trả lời câu hỏi.",
+          "transcript": "Mass tourism often strains local ecosystems through excessive waste, water shortages, and habitat destruction. In response, ecotourism has gained popularity worldwide. True ecotourism minimizes environmental impact, educates visitors about wildlife conservation, and ensures that tourism revenue directly supports local communities. When travelers stay in eco-lodges and respect cultural traditions, tourism becomes a force for preservation rather than damage.",
+          "questions": [
+            {
+              "id": "v5-lq7",
+              "question": "What negative effect of mass tourism is mentioned?",
+              "options": [
+                "Higher airline profits",
+                "Excessive waste and habitat destruction",
+                "Fewer hotels",
+                "Cold weather"
+              ],
+              "answer": 1,
+              "explanation": "Du lịch đại trà gây rác thải quá mức, thiếu nước và phá hủy môi trường sống."
+            },
+            {
+              "id": "v5-lq8",
+              "question": "Who should directly benefit from ecotourism revenue?",
+              "options": [
+                "International airlines",
+                "Local communities",
+                "Luxury shopping malls",
+                "Car manufacturers"
+              ],
+              "answer": 1,
+              "explanation": "\"ensures that tourism revenue directly supports local communities\"."
+            },
+            {
+              "id": "v5-lq9",
+              "question": "According to the speaker, what is a key goal of ecotourism?",
+              "options": [
+                "Building larger resorts",
+                "Turning tourism into a force for conservation",
+                "Lowering ticket prices",
+                "Banning foreign visitors"
+              ],
+              "answer": 1,
+              "explanation": "Biến du lịch thành động lực bảo tồn thiên nhiên và văn hóa."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v5-r1",
+          "title": "Passage 1: Transitioning to Renewable Energy",
+          "content": "For over a century, fossil fuels such as coal and oil powered global industrial growth, but burning them has released massive amounts of greenhouse gases into the atmosphere. Today, nations are accelerating the shift toward renewable energy sources like solar and wind power.\n\nThanks to technological breakthroughs, the cost of solar panels has dropped by more than eighty percent over the last decade, making clean energy economically competitive. The primary remaining challenge is energy storage: because the sun does not shine at night and wind fluctuates, engineers are developing high-capacity batteries to ensure a steady electricity supply.",
+          "questions": [
+            {
+              "id": "v5-rq1",
+              "question": "Why are countries moving away from fossil fuels?",
+              "options": [
+                "They are harder to transport",
+                "Burning them emits large amounts of greenhouse gases",
+                "They cannot power factories",
+                "Solar panels are mandatory everywhere"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: đốt nhiên liệu hóa thạch thải ra lượng lớn khí nhà kính."
+            },
+            {
+              "id": "v5-rq2",
+              "question": "How much has the cost of solar panels fallen in the past decade?",
+              "options": [
+                "About 20%",
+                "Around 50%",
+                "Over 80%",
+                "Exactly 95%"
+              ],
+              "answer": 2,
+              "explanation": "Đoạn 2: \"dropped by more than eighty percent\"."
+            },
+            {
+              "id": "v5-rq3",
+              "question": "What is the main remaining obstacle for renewable energy?",
+              "options": [
+                "Public opposition",
+                "Energy storage when weather fluctuates",
+                "Lack of sunlight in summer",
+                "Shortage of land"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: thách thức chính là lưu trữ năng lượng (energy storage)."
+            },
+            {
+              "id": "v5-rq4",
+              "question": "The word \"fluctuates\" in paragraph 2 means:",
+              "options": [
+                "stays constant",
+                "changes irregularly",
+                "stops forever",
+                "increases steadily"
+              ],
+              "answer": 1,
+              "explanation": "\"Fluctuates\" = biến động, dao động thất thường."
+            }
+          ]
+        },
+        {
+          "id": "v5-r2",
+          "title": "Passage 2: Urban Green Spaces and City Life",
+          "content": "As rapid urbanization transforms landscapes into concrete towers and busy highways, city planners increasingly recognize the importance of green spaces such as parks, community gardens, and tree-lined boulevards. Trees naturally cool urban neighborhoods by providing shade and absorbing carbon dioxide, helping mitigate the urban heat island effect.\n\nBeyond environmental benefits, accessible parks encourage residents to exercise outdoors and foster social cohesion among neighbors of different generations. Investing in green infrastructure is therefore not a luxury, but a vital component of sustainable city design.",
+          "questions": [
+            {
+              "id": "v5-rq5",
+              "question": "How do urban trees help cool cities?",
+              "options": [
+                "By blocking wind completely",
+                "By providing shade and absorbing carbon dioxide",
+                "By reflecting sunlight onto roads",
+                "By replacing air conditioners"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: tạo bóng mát và hấp thụ CO2."
+            },
+            {
+              "id": "v5-rq6",
+              "question": "What social benefit of parks is mentioned?",
+              "options": [
+                "They lower housing taxes",
+                "They bring neighbors of different ages together",
+                "They increase traffic speed",
+                "They attract factories"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: \"foster social cohesion among neighbors of different generations\"."
+            },
+            {
+              "id": "v5-rq7",
+              "question": "The word \"mitigate\" in paragraph 1 is closest in meaning to:",
+              "options": [
+                "reduce",
+                "create",
+                "study",
+                "ignore"
+              ],
+              "answer": 0,
+              "explanation": "\"Mitigate\" = giảm nhẹ, làm dịu bớt = reduce."
+            },
+            {
+              "id": "v5-rq8",
+              "question": "How does the author view green infrastructure?",
+              "options": [
+                "An expensive luxury",
+                "An essential part of sustainable cities",
+                "Only suitable for small towns",
+                "Less useful than highways"
+              ],
+              "answer": 1,
+              "explanation": "Câu cuối: không phải xa xỉ mà là yếu tố thiết yếu của đô thị bền vững."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v5-w1",
+          "title": "Task 1: Viết Email rủ bạn tham gia chiến dịch xanh (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "Your local community is organizing a \"Green Sunday\" clean-up and tree-planting event next weekend. Write an email to your friend, Lisa:\n- Tell her about the time, location, and activities of the event\n- Explain why you want to join\n- Invite her to come along and tell her what to bring.",
+          "tips": "Dùng thì tương lai gần / hiện tại tiếp diễn cho kế hoạch cụ thể."
+        },
+        {
+          "id": "v5-w2",
+          "title": "Task 2: Viết luận về Bảo vệ môi trường (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Some people believe that protecting the environment is solely the responsibility of governments and large corporations, while others argue that individuals play an equally important role.\nDiscuss both views and give your own opinion.",
+          "tips": "Phân tích vai trò vĩ mô của chính phủ/doanh nghiệp (luật, năng lượng sạch) và vai trò cá nhân (tiêu dùng xanh, phân loại rác)."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v5-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about the environment and weather.\n1. What kind of weather do you like best? Why?\n2. What do you do in your daily life to protect the environment?\n3. Are there many green parks near where you live?",
+          "bullets": [
+            "Sử dụng từ vựng: eco-friendly, recycle, carbon footprint, green space"
+          ]
+        },
+        {
+          "id": "v5-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "Your city wants to reduce air pollution in the downtown area. Three measures are proposed:\n1. Improving public bus and metro systems\n2. Planting more trees along main streets\n3. Raising parking fees for private cars\nWhich solution is the most effective? Explain why.",
+          "bullets": [
+            "Đánh giá tính hiệu quả lâu dài và sự ủng hộ của người dân"
+          ]
+        },
+        {
+          "id": "v5-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Reducing plastic waste is essential for our planet.\nDevelop the topic using the ideas below, then answer: \"Should single-use plastic bags be completely banned in supermarkets?\"",
+          "bullets": [
+            "Protects marine wildlife and ecosystems",
+            "Reduces landfill overflow",
+            "Encourages sustainable consumer habits",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-06",
+    "title": "VSTEP Đề 06: Du lịch, Giao thông công cộng & Đô thị hóa",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Chủ đề Du lịch & Giao thông: kể chuyện du lịch cùng gia đình, phát triển giao thông công cộng và tắc nghẽn đô thị.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v6-l1",
+          "title": "Part 1: Thông báo tại sân bay",
+          "instruction": "Nghe thông báo chuyến bay và chọn đáp án đúng.",
+          "transcript": "May I have your attention please. Passengers traveling on Pacific Air Flight 512 to Singapore are invited to proceed to Gate 14 for boarding. Families with young children and priority members will board first. Please make sure your boarding pass and passport are open to the photo page.",
+          "questions": [
+            {
+              "id": "v6-lq1",
+              "question": "Where is Flight 512 heading?",
+              "options": [
+                "Bangkok",
+                "Singapore",
+                "Seoul",
+                "Tokyo"
+              ],
+              "answer": 1,
+              "explanation": "\"Flight 512 to Singapore\"."
+            },
+            {
+              "id": "v6-lq2",
+              "question": "Who will board the plane first?",
+              "options": [
+                "Window-seat passengers",
+                "Families with young children and priority members",
+                "Tour groups",
+                "Economy class"
+              ],
+              "answer": 1,
+              "explanation": "\"Families with young children and priority members will board first.\""
+            },
+            {
+              "id": "v6-lq3",
+              "question": "What documents must passengers hold ready?",
+              "options": [
+                "Hotel voucher and visa",
+                "Boarding pass and passport",
+                "Driver's license and ticket",
+                "Credit card and receipt"
+              ],
+              "answer": 1,
+              "explanation": "\"boarding pass and passport\"."
+            }
+          ]
+        },
+        {
+          "id": "v6-l2",
+          "title": "Part 2: Hội thoại lên kế hoạch du lịch",
+          "instruction": "Nghe hai người bạn bàn về chuyến đi cuối tuần.",
+          "transcript": "Khanh: Should we take a guided package tour to Ninh Binh or travel independently by train? Vy: Going by train is much more flexible. We can rent bicycles, explore small villages at our own pace, and stop for local goat meat dishes whenever we want. Khanh: Great idea! Let's book our train tickets in advance so we get window seats.",
+          "questions": [
+            {
+              "id": "v6-lq4",
+              "question": "Why does Vy prefer traveling independently by train?",
+              "options": [
+                "It is faster than flying",
+                "It offers flexibility to explore at their own pace",
+                "Package tours are sold out",
+                "She dislikes tour guides"
+              ],
+              "answer": 1,
+              "explanation": "Vy thích sự linh hoạt, tự do đạp xe khám phá."
+            },
+            {
+              "id": "v6-lq5",
+              "question": "How do they plan to get around the villages?",
+              "options": [
+                "By taxi",
+                "By shuttle bus",
+                "By rented bicycles",
+                "By motorbike"
+              ],
+              "answer": 2,
+              "explanation": "\"We can rent bicycles\"."
+            },
+            {
+              "id": "v6-lq6",
+              "question": "Why does Khanh want to book tickets early?",
+              "options": [
+                "To get a 50% discount",
+                "To secure window seats",
+                "To avoid baggage fees",
+                "To get free meals"
+              ],
+              "answer": 1,
+              "explanation": "\"so we get window seats\"."
+            }
+          ]
+        },
+        {
+          "id": "v6-l3",
+          "title": "Part 3: Bài nói về Giao thông công cộng",
+          "instruction": "Nghe chuyên gia quy hoạch đô thị nói về hệ thống Metro.",
+          "transcript": "Expanding urban metro lines is one of the most effective ways to tackle traffic gridlock in rapidly growing cities. A single six-car metro train can carry as many commuters as several hundred private cars while producing zero tailpipe emissions. However, for citizens to leave their motorbikes at home, metro stations must connect seamlessly with feeder buses and safe pedestrian walkways.",
+          "questions": [
+            {
+              "id": "v6-lq7",
+              "question": "What environmental benefit of metro trains is highlighted?",
+              "options": [
+                "They use solar roofs",
+                "Zero tailpipe emissions",
+                "They plant trees along tracks",
+                "They reduce water usage"
+              ],
+              "answer": 1,
+              "explanation": "\"producing zero tailpipe emissions\"."
+            },
+            {
+              "id": "v6-lq8",
+              "question": "What is required to encourage commuters to switch to the metro?",
+              "options": [
+                "Free parking everywhere",
+                "Seamless links with feeder buses and safe walkways",
+                "Faster speed limits for cars",
+                "Closing downtown shops"
+              ],
+              "answer": 1,
+              "explanation": "Cần kết nối mượt mà với xe buýt trung chuyển và lối đi bộ an toàn."
+            },
+            {
+              "id": "v6-lq9",
+              "question": "The speaker compares one six-car metro train to:",
+              "options": [
+                "Ten buses",
+                "Several hundred private cars",
+                "Fifty bicycles",
+                "Two airplanes"
+              ],
+              "answer": 1,
+              "explanation": "\"as many commuters as several hundred private cars\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v6-r1",
+          "title": "Passage 1: Solo Travel vs. Group Tours",
+          "content": "Traveling abroad has never been more accessible, and tourists today often debate between joining organized group tours and embarking on solo adventures. Group tours remove the stress of logistics: hotels, itineraries, and local transport are arranged in advance, making them ideal for first-time travelers or tight schedules.\n\nSolo travel, on the other hand, fosters independence and deeper cultural immersion. Without a fixed group schedule, solo travelers can linger at a museum, strike up conversations with locals, and adapt plans spontaneously. Ultimately, the best style depends on a traveler's comfort level, budget, and personal goals.",
+          "questions": [
+            {
+              "id": "v6-rq1",
+              "question": "What is the main advantage of group tours?",
+              "options": [
+                "They allow spontaneous plan changes",
+                "Logistics like hotels and transport are pre-arranged",
+                "They are always cheaper than hostels",
+                "They guarantee meeting local families"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: giảm áp lực sắp xếp vì khách sạn, lịch trình, di chuyển đã lo sẵn."
+            },
+            {
+              "id": "v6-rq2",
+              "question": "What personal quality does solo travel help develop?",
+              "options": [
+                "Independence",
+                "Punctuality",
+                "Cooking skills",
+                "Physical strength"
+              ],
+              "answer": 0,
+              "explanation": "Đoạn 2: \"fosters independence and deeper cultural immersion\"."
+            },
+            {
+              "id": "v6-rq3",
+              "question": "The word \"linger\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "rush out",
+                "stay longer",
+                "take photos",
+                "pay extra"
+              ],
+              "answer": 1,
+              "explanation": "\"Linger at a museum\" = nán lại lâu hơn."
+            },
+            {
+              "id": "v6-rq4",
+              "question": "According to the author, which travel style is superior?",
+              "options": [
+                "Always solo travel",
+                "Always group tours",
+                "It depends on individual preferences and goals",
+                "Neither is recommended"
+              ],
+              "answer": 2,
+              "explanation": "Câu cuối: tùy thuộc mức độ thoải mái, ngân sách và mục tiêu cá nhân."
+            }
+          ]
+        },
+        {
+          "id": "v6-r2",
+          "title": "Passage 2: Living in Big Cities vs. the Countryside",
+          "content": "Rapid urbanization has drawn millions of young graduates to metropolitan hubs in search of career opportunities, modern healthcare, and vibrant entertainment. Big cities offer diverse industries and extensive public networks that small towns rarely match.\n\nYet urban life carries notable drawbacks: soaring housing costs, daily traffic congestion, and persistent noise pollution. Consequently, the rise of remote work has prompted a growing number of professionals to relocate to suburban or rural areas, where they enjoy cleaner air, larger living spaces, and a slower pace of life without sacrificing their careers.",
+          "questions": [
+            {
+              "id": "v6-rq5",
+              "question": "Why do young graduates move to big cities?",
+              "options": [
+                "Cheaper housing",
+                "Career opportunities and modern facilities",
+                "Cleaner air",
+                "Quiet neighborhoods"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: cơ hội nghề nghiệp, y tế hiện đại và giải trí sôi động."
+            },
+            {
+              "id": "v6-rq6",
+              "question": "What trend has enabled professionals to move back to rural areas?",
+              "options": [
+                "Lower car prices",
+                "The rise of remote work",
+                "New university campuses",
+                "Free train passes"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: sự phát triển của làm việc từ xa (remote work)."
+            },
+            {
+              "id": "v6-rq7",
+              "question": "The word \"soaring\" in paragraph 2 means:",
+              "options": [
+                "rapidly rising",
+                "gradually falling",
+                "remaining stable",
+                "temporarily frozen"
+              ],
+              "answer": 0,
+              "explanation": "\"Soaring housing costs\" = chi phí nhà ở tăng vọt."
+            },
+            {
+              "id": "v6-rq8",
+              "question": "Which is NOT listed as a drawback of city life?",
+              "options": [
+                "High housing costs",
+                "Traffic congestion",
+                "Noise pollution",
+                "Lack of entertainment"
+              ],
+              "answer": 3,
+              "explanation": "Thành phố có \"vibrant entertainment\", không phải thiếu giải trí."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v6-w1",
+          "title": "Task 1: Viết thư kể về chuyến du lịch gần đây (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "You recently went on a memorable trip with your family or friends. Write an email to your English friend, Emma:\n- Describe where you went and how you got there\n- Share your favorite activity or local dish during the trip\n- Suggest a destination for a trip together when she visits Vietnam.",
+          "tips": "Dùng thì quá khứ đơn cho chuyến đi vừa qua và các tính từ miêu tả sinh động (spectacular, memorable, delicious)."
+        },
+        {
+          "id": "v6-w2",
+          "title": "Task 2: Viết luận về Đô thị hóa & Cuộc sống thành phố (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "More and more young people are moving from the countryside to big cities to live and work.\nWhat are the advantages and disadvantages of living in a big city?",
+          "tips": "Cân bằng 2 đoạn thân bài rõ ràng: mặt tích cực (việc làm, giáo dục, tiện ích) và hạn chế (ô nhiễm, kẹt xe, chi phí sinh hoạt)."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v6-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about traveling and transport.\n1. Do you enjoy traveling with your family or with friends?\n2. What is the most memorable place you have ever visited?\n3. How do you usually commute to school or work?",
+          "bullets": [
+            "Mở rộng câu trả lời bằng cảm xúc và chi tiết cụ thể"
+          ]
+        },
+        {
+          "id": "v6-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "Your family is planning a three-day holiday next month. Three destinations are suggested:\n1. A beach resort in Da Nang\n2. A cool mountain town like Da Lat\n3. A historical cultural tour in Hue\nWhich destination is the best choice for a family with both elderly grandparents and young kids?",
+          "bullets": [
+            "Cân nhắc sức khỏe người lớn tuổi và sở thích trẻ nhỏ"
+          ]
+        },
+        {
+          "id": "v6-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Using public transport brings numerous benefits to society.\nDevelop the topic using the ideas below, then answer: \"What should the government do to encourage more people to use buses and trains?\"",
+          "bullets": [
+            "Reduces traffic congestion during rush hour",
+            "Lowers air pollution and carbon emissions",
+            "Saves commuting costs for citizens",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "vstep-07",
+    "title": "VSTEP Đề 07: Kỹ năng mềm, Thói quen đọc sách & Cân bằng cuộc sống",
+    "type": "VSTEP",
+    "year": "2025–2026",
+    "description": "Chủ đề Phát triển bản thân & Nghề nghiệp VSTEP: văn hóa đọc sách, kỹ năng mềm và làm việc từ xa.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "v7-l1",
+          "title": "Part 1: Thông báo hội thảo kỹ năng",
+          "instruction": "Nghe thông báo về hội thảo hướng nghiệp và chọn đáp án đúng.",
+          "transcript": "The Career Center is pleased to announce a free Resume and Interview Workshop this Wednesday from 2 PM to 4:30 PM in Auditorium B. HR managers from three leading tech firms will review student CVs and conduct mock interviews. Seating is limited to eighty participants, so please register on the student portal before Tuesday noon.",
+          "questions": [
+            {
+              "id": "v7-lq1",
+              "question": "Who will conduct the mock interviews?",
+              "options": [
+                "University professors",
+                "HR managers from tech firms",
+                "Senior students",
+                "Career Center receptionists"
+              ],
+              "answer": 1,
+              "explanation": "\"HR managers from three leading tech firms\"."
+            },
+            {
+              "id": "v7-lq2",
+              "question": "How many students can attend the workshop?",
+              "options": [
+                "Fifty",
+                "Eighty",
+                "One hundred",
+                "Unlimited"
+              ],
+              "answer": 1,
+              "explanation": "\"Seating is limited to eighty participants\"."
+            },
+            {
+              "id": "v7-lq3",
+              "question": "When is the registration deadline?",
+              "options": [
+                "Monday evening",
+                "Tuesday noon",
+                "Wednesday 2 PM",
+                "Friday afternoon"
+              ],
+              "answer": 1,
+              "explanation": "\"register on the student portal before Tuesday noon\"."
+            }
+          ]
+        },
+        {
+          "id": "v7-l2",
+          "title": "Part 2: Hội thoại về thói quen đọc sách",
+          "instruction": "Nghe cuộc trò chuyện giữa hai người bạn về sách giấy và sách điện tử.",
+          "transcript": "Duc: Do you still buy printed books, or have you switched to an e-reader? Nga: I use an e-reader when I commute on the bus because it holds hundreds of books and weighs almost nothing. At home, though, I still love holding a printed novel with a cup of tea—it helps me unwind without looking at a bright screen.",
+          "questions": [
+            {
+              "id": "v7-lq4",
+              "question": "When does Nga prefer using an e-reader?",
+              "options": [
+                "Before sleeping",
+                "While commuting on the bus",
+                "During exams",
+                "At cafés"
+              ],
+              "answer": 1,
+              "explanation": "\"when I commute on the bus\"."
+            },
+            {
+              "id": "v7-lq5",
+              "question": "Why does she like printed novels at home?",
+              "options": [
+                "They are cheaper",
+                "They help her relax away from bright screens",
+                "They have larger fonts",
+                "She likes collecting covers"
+              ],
+              "answer": 1,
+              "explanation": "\"helps me unwind without looking at a bright screen\"."
+            },
+            {
+              "id": "v7-lq6",
+              "question": "What advantage of e-readers is mentioned?",
+              "options": [
+                "Free audio narration",
+                "Storing hundreds of books lightly",
+                "No battery needed",
+                "Better resale value"
+              ],
+              "answer": 1,
+              "explanation": "Chứa hàng trăm cuốn sách mà rất nhẹ."
+            }
+          ]
+        },
+        {
+          "id": "v7-l3",
+          "title": "Part 3: Bài nói về Cân bằng công việc & cuộc sống",
+          "instruction": "Nghe chuyên gia nhân sự nói về Work-life Balance.",
+          "transcript": "In today's always-connected workplace, checking work emails late at night has become a common habit that accelerates employee burnout. Forward-thinking companies are realizing that overworked staff are actually less productive and make more costly mistakes. By setting clear boundaries—such as no-email policies after 7 PM and flexible start times—organizations boost both employee morale and long-term retention.",
+          "questions": [
+            {
+              "id": "v7-lq7",
+              "question": "What habit is linked to faster employee burnout?",
+              "options": [
+                "Taking long lunch breaks",
+                "Checking work emails late at night",
+                "Attending weekly meetings",
+                "Working in teams"
+              ],
+              "answer": 1,
+              "explanation": "\"checking work emails late at night has become a common habit that accelerates employee burnout\"."
+            },
+            {
+              "id": "v7-lq8",
+              "question": "What happens when employees are overworked?",
+              "options": [
+                "They get promoted faster",
+                "They become less productive and make more mistakes",
+                "They save company money",
+                "They communicate better"
+              ],
+              "answer": 1,
+              "explanation": "Nhân viên quá tải làm việc kém hiệu quả hơn và dễ mắc sai sót."
+            },
+            {
+              "id": "v7-lq9",
+              "question": "Which policy is suggested to improve morale?",
+              "options": [
+                "No work emails after 7 PM",
+                "Mandatory weekend overtime",
+                "Removing annual bonuses",
+                "Longer office hours"
+              ],
+              "answer": 0,
+              "explanation": "Chính sách không gửi/đọc email công việc sau 7 giờ tối."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "v7-r1",
+          "title": "Passage 1: Why Reading Books Remains Irreplaceable",
+          "content": "In an era dominated by thirty-second video clips and rapid headlines, deep reading—the practice of immersing oneself in a full-length book—is becoming rarer among young generations. Yet neuroscientists emphasize that sustained reading exercises the brain in ways short digital clips cannot.\n\nReading fiction, in particular, strengthens empathy by allowing readers to experience the world through another person's perspective. Meanwhile, nonfiction books build structured knowledge, expand vocabulary, and improve concentration spans. Dedicating even twenty minutes a day to reading before sleep can significantly lower stress levels and sharpen analytical thinking.",
+          "questions": [
+            {
+              "id": "v7-rq1",
+              "question": "What is \"deep reading\"?",
+              "options": [
+                "Skimming headlines quickly",
+                "Immersing oneself in a full-length book",
+                "Listening to podcasts while driving",
+                "Reading social media comments"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: đắm mình vào việc đọc trọn vẹn một cuốn sách."
+            },
+            {
+              "id": "v7-rq2",
+              "question": "What specific benefit of reading fiction is mentioned?",
+              "options": [
+                "It teaches math skills",
+                "It strengthens empathy",
+                "It guarantees higher salaries",
+                "It replaces formal schooling"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 2: đọc tiểu thuyết giúp tăng sự đồng cảm (empathy)."
+            },
+            {
+              "id": "v7-rq3",
+              "question": "How much daily reading time is suggested to reduce stress?",
+              "options": [
+                "Five minutes",
+                "Twenty minutes",
+                "Two hours",
+                "Three hours"
+              ],
+              "answer": 1,
+              "explanation": "\"Dedicating even twenty minutes a day to reading before sleep\"."
+            },
+            {
+              "id": "v7-rq4",
+              "question": "The word \"sharpen\" in paragraph 2 is closest in meaning to:",
+              "options": [
+                "weaken",
+                "improve",
+                "delay",
+                "hide"
+              ],
+              "answer": 1,
+              "explanation": "\"Sharpen analytical thinking\" = mài giũa, cải thiện tư duy phân tích."
+            }
+          ]
+        },
+        {
+          "id": "v7-r2",
+          "title": "Passage 2: Soft Skills in the Modern Workplace",
+          "content": "Technical qualifications may get a candidate invited to a job interview, but soft skills often determine who receives the offer and thrives long-term. Communication, adaptability, emotional intelligence, and teamwork enable professionals to collaborate smoothly across diverse departments.\n\nBecause technical tools evolve rapidly—making some coding languages or software obsolete within a decade—employers increasingly hire for attitude and train for technical skills. Graduates who cultivate strong interpersonal skills alongside their academic expertise hold a decisive advantage in the job market.",
+          "questions": [
+            {
+              "id": "v7-rq5",
+              "question": "According to the passage, what role do technical qualifications usually play?",
+              "options": [
+                "They guarantee lifelong employment",
+                "They help candidates get invited to interviews",
+                "They are no longer needed",
+                "They replace teamwork"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1: bằng cấp chuyên môn giúp được mời phỏng vấn, còn kỹ năng mềm quyết định thành công lâu dài."
+            },
+            {
+              "id": "v7-rq6",
+              "question": "Why do employers prioritize attitude and soft skills?",
+              "options": [
+                "Technical tools change quickly and can be trained",
+                "Soft skills are easier to grade",
+                "Universities do not teach technical subjects",
+                "Employees prefer working alone"
+              ],
+              "answer": 0,
+              "explanation": "Đoạn 2: công cụ kỹ thuật thay đổi nhanh nên công ty tuyển thái độ và đào tạo kỹ năng kỹ thuật."
+            },
+            {
+              "id": "v7-rq7",
+              "question": "The word \"decisive\" in paragraph 2 means:",
+              "options": [
+                "minor",
+                "clear and significant",
+                "temporary",
+                "hidden"
+              ],
+              "answer": 1,
+              "explanation": "\"A decisive advantage\" = lợi thế mang tính quyết định, rõ rệt."
+            },
+            {
+              "id": "v7-rq8",
+              "question": "Which of the following is mentioned as a soft skill?",
+              "options": [
+                "Accounting",
+                "Emotional intelligence",
+                "Data encryption",
+                "Machine calibration"
+              ],
+              "answer": 1,
+              "explanation": "Đoạn 1 nêu: Communication, adaptability, emotional intelligence, teamwork."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "v7-w1",
+          "title": "Task 1: Viết Email giới thiệu cuốn sách yêu thích (Tối thiểu 120 từ)",
+          "minWords": 120,
+          "prompt": "Your friend Kevin loves reading and asks you to recommend a good book. Write an email to Kevin:\n- Name your favorite book and briefly describe what it is about\n- Explain why it impressed you\n- Ask him what kind of books he has been reading lately.",
+          "tips": "Dùng từ vựng mô tả sách: inspiring, page-turner, insightful, broaden my perspective."
+        },
+        {
+          "id": "v7-w2",
+          "title": "Task 2: Viết luận về Kỹ năng mềm vs. Bằng cấp đại học (Tối thiểu 250 từ)",
+          "minWords": 250,
+          "prompt": "Some employers believe that soft skills such as communication and teamwork are more important than university degrees when hiring new staff.\nTo what extent do you agree or disagree?",
+          "tips": "Có thể chọn quan điểm cân bằng (partly agree): cả nền tảng chuyên môn lẫn kỹ năng mềm đều bổ trợ cho nhau."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "v7-s1",
+          "title": "Part 1: Social Interaction (3 phút)",
+          "prepSeconds": 15,
+          "speakSeconds": 120,
+          "prompt": "Let's talk about reading and hobbies.\n1. Do you prefer reading printed books or e-books?\n2. What kind of books or articles do you enjoy most?\n3. How can parents encourage young children to read more?",
+          "bullets": [
+            "Trả lời tự nhiên, kèm ví dụ thực tế"
+          ]
+        },
+        {
+          "id": "v7-s2",
+          "title": "Part 2: Solution Discussion (4 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "prompt": "A fresh graduate wants to prepare for job interviews next month. Three ways are suggested:\n1. Practicing mock interviews with a mentor\n2. Watching interview tips on YouTube\n3. Reading a career guidebook\nWhich option is the most effective? Explain why.",
+          "bullets": [
+            "Nhấn mạnh phản hồi trực tiếp khi luyện phỏng vấn thử với mentor"
+          ]
+        },
+        {
+          "id": "v7-s3",
+          "title": "Part 3: Topic Development (5 phút)",
+          "prepSeconds": 60,
+          "speakSeconds": 150,
+          "prompt": "Topic: Reading habits play an important role in personal growth.\nDevelop the topic using the ideas below, then answer: \"Why do fewer young people read books today compared to the past?\"",
+          "bullets": [
+            "Broadens knowledge and vocabulary",
+            "Improves concentration and critical thinking",
+            "Reduces stress effectively",
+            "Your own idea"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "toeic-01",
+    "title": "TOEIC Đề 01: Quản trị Văn phòng, Tuyển dụng & Làm việc Hybrid",
+    "type": "TOEIC",
+    "year": "ETS 2025–2026",
+    "description": "Đề luyện 4 kỹ năng chuẩn ETS TOEIC xoay quanh nhân sự, onboarding, chính sách làm việc linh hoạt và thiết bị văn phòng.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "t1-l1",
+          "title": "Part 2 & 3: Office Conversation (HR & Onboarding)",
+          "instruction": "Listen to a conversation between two colleagues and answer the questions.",
+          "transcript": "Woman: Hi Mark, have you finalized the orientation schedule for our six new trainees starting Monday? Man: Almost. The IT manager confirmed he will distribute laptops at 10 AM, and I booked Conference Room C for the welcome lunch. Woman: Great. Could you also email them the updated hybrid work policy? Several applicants asked how many days they can work remotely during probation. Man: Good catch—I will send that right after lunch.",
+          "questions": [
+            {
+              "id": "t1-lq1",
+              "question": "What are the speakers mainly discussing?",
+              "options": [
+                "Canceling a client meeting",
+                "Preparing orientation for new hires",
+                "Upgrading office furniture",
+                "Planning an annual banquet"
+              ],
+              "answer": 1,
+              "explanation": "Hai đồng nghiệp bàn về lịch định hướng (orientation schedule) cho 6 học viên mới."
+            },
+            {
+              "id": "t1-lq2",
+              "question": "What will happen at 10 AM on Monday?",
+              "options": [
+                "A welcome lunch",
+                "Laptop distribution by IT",
+                "Performance appraisals",
+                "Fire safety training"
+              ],
+              "answer": 1,
+              "explanation": "\"The IT manager confirmed he will distribute laptops at 10 AM.\""
+            },
+            {
+              "id": "t1-lq3",
+              "question": "What does the woman ask Mark to do?",
+              "options": [
+                "Reserve a larger room",
+                "Email the updated hybrid work policy",
+                "Interview more applicants",
+                "Order catering"
+              ],
+              "answer": 1,
+              "explanation": "\"Could you also email them the updated hybrid work policy?\""
+            }
+          ]
+        },
+        {
+          "id": "t1-l2",
+          "title": "Part 3: Workplace Problem (Printer & Deadline)",
+          "instruction": "Listen to a conversation at a marketing agency.",
+          "transcript": "Man: Sarah, the color printer on the fourth floor just jammed again, and I need fifty copies of the brochure for the 3 PM client presentation. Woman: Don't worry, the print shop across the street offers express service. If you upload the PDF to their portal now, we can pick up the brochures in thirty minutes. Man: That's a lifesaver. Will the finance team reimburse the cost? Woman: Yes, just keep the itemized receipt.",
+          "questions": [
+            {
+              "id": "t1-lq4",
+              "question": "What problem does the man have?",
+              "options": [
+                "He lost his presentation slides",
+                "The office color printer jammed",
+                "The client canceled the meeting",
+                "The internet is down"
+              ],
+              "answer": 1,
+              "explanation": "\"the color printer on the fourth floor just jammed again\"."
+            },
+            {
+              "id": "t1-lq5",
+              "question": "What solution does Sarah suggest?",
+              "options": [
+                "Using the printer on the second floor",
+                "Using an express print shop across the street",
+                "Sending digital brochures instead",
+                "Postponing the presentation"
+              ],
+              "answer": 1,
+              "explanation": "Sarah gợi ý tải file PDF lên cửa hàng in nhanh đối diện."
+            },
+            {
+              "id": "t1-lq6",
+              "question": "What must the man keep to get reimbursed?",
+              "options": [
+                "A signed contract",
+                "An itemized receipt",
+                "An email approval",
+                "A business card"
+              ],
+              "answer": 1,
+              "explanation": "\"just keep the itemized receipt\"."
+            }
+          ]
+        },
+        {
+          "id": "t1-l3",
+          "title": "Part 4: Short Talk (Company Announcement)",
+          "instruction": "Listen to a recorded announcement from a company director.",
+          "transcript": "Good afternoon, everyone. Following last month's employee feedback survey, we are excited to introduce flexible core hours starting July first. Staff may now begin their workday anytime between 7:30 and 10:00 AM, provided they complete eight hours daily and attend scheduled team meetings. Additionally, employees with at least six months of tenure may work remotely two days per week. Please submit your preferred schedule to your department supervisor by June twentieth.",
+          "questions": [
+            {
+              "id": "t1-lq7",
+              "question": "What prompted the new policy?",
+              "options": [
+                "A recent merger",
+                "An employee feedback survey",
+                "Office renovations",
+                "A government regulation"
+              ],
+              "answer": 1,
+              "explanation": "\"Following last month's employee feedback survey\"."
+            },
+            {
+              "id": "t1-lq8",
+              "question": "Who is eligible to work remotely two days per week?",
+              "options": [
+                "All new interns",
+                "Staff who have worked at least six months",
+                "Only department supervisors",
+                "Part-time contractors"
+              ],
+              "answer": 1,
+              "explanation": "\"employees with at least six months of tenure\"."
+            },
+            {
+              "id": "t1-lq9",
+              "question": "What must employees do by June 20?",
+              "options": [
+                "Attend a town hall",
+                "Submit their preferred schedule to their supervisor",
+                "Return office keys",
+                "Complete a cybersecurity quiz"
+              ],
+              "answer": 1,
+              "explanation": "\"submit your preferred schedule to your department supervisor by June twentieth\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "t1-r1",
+          "title": "Part 5: Incomplete Sentences (Grammar & Vocabulary)",
+          "content": "Choose the best word or phrase (A, B, C, or D) to complete each business sentence accurately according to standard ETS TOEIC grammar and collocation rules.",
+          "questions": [
+            {
+              "id": "t1-rq1",
+              "question": "All expense reports must be submitted to the accounting department _______ Friday at 5:00 PM.",
+              "options": [
+                "by",
+                "until",
+                "during",
+                "since"
+              ],
+              "answer": 0,
+              "explanation": "Dùng \"by + mốc thời gian\" để chỉ hạn chót (trước hoặc chậm nhất vào)."
+            },
+            {
+              "id": "t1-rq2",
+              "question": "Ms. Park was praised for _______ streamlining the warehouse inventory process.",
+              "options": [
+                "effective",
+                "effectively",
+                "effectiveness",
+                "effect"
+              ],
+              "answer": 1,
+              "explanation": "Cần trạng từ \"effectively\" để bổ nghĩa cho V-ing \"streamlining\"."
+            },
+            {
+              "id": "t1-rq3",
+              "question": "_______ the heavy rain, the outdoor product launch attracted over 300 guests.",
+              "options": [
+                "Although",
+                "Because",
+                "Despite",
+                "Whereas"
+              ],
+              "answer": 2,
+              "explanation": "Sau chỗ trống là cụm danh từ \"the heavy rain\" → dùng giới từ \"Despite\"."
+            },
+            {
+              "id": "t1-rq4",
+              "question": "The new software is fully _______ with both Windows and macOS devices.",
+              "options": [
+                "compatible",
+                "reluctant",
+                "eligible",
+                "mandatory"
+              ],
+              "answer": 0,
+              "explanation": "Cụm cố định TOEIC: \"compatible with\" (tương thích với)."
+            }
+          ]
+        },
+        {
+          "id": "t1-r2",
+          "title": "Part 7: Internal Email & Policy Notice",
+          "content": "To: All Apex Solutions Staff\nFrom: Human Resources Department\nDate: October 12\nSubject: Annual Performance Appraisal & Bonus Timeline\n\nDear Team,\n\nOur annual performance appraisal cycle will officially open on November 1. Employees are required to complete their self-evaluation forms on the HR portal no later than November 10. One-on-one review meetings with department managers will take place between November 15 and November 25.\n\nPlease note that year-end performance bonuses and promotion announcements will be finalized on December 15 and reflected in the December 28 payroll. If you encounter any technical issues accessing the portal, contact IT Support at ext. 402.",
+          "questions": [
+            {
+              "id": "t1-rq5",
+              "question": "What is the purpose of this email?",
+              "options": [
+                "To recruit new HR managers",
+                "To outline the annual performance review schedule",
+                "To announce an office relocation",
+                "To explain a new health plan"
+              ],
+              "answer": 1,
+              "explanation": "Email thông báo lịch trình đánh giá hiệu suất thường niên và thưởng cuối năm."
+            },
+            {
+              "id": "t1-rq6",
+              "question": "By when must employees submit their self-evaluation forms?",
+              "options": [
+                "November 1",
+                "November 10",
+                "November 15",
+                "December 15"
+              ],
+              "answer": 1,
+              "explanation": "\"no later than November 10\"."
+            },
+            {
+              "id": "t1-rq7",
+              "question": "When will bonuses be paid to employees?",
+              "options": [
+                "November 25",
+                "December 15",
+                "December 28",
+                "January 1"
+              ],
+              "answer": 2,
+              "explanation": "\"reflected in the December 28 payroll\"."
+            },
+            {
+              "id": "t1-rq8",
+              "question": "Who should staff contact if they cannot log in to the HR portal?",
+              "options": [
+                "Their department manager",
+                "The accounting office",
+                "IT Support at ext. 402",
+                "The company CEO"
+              ],
+              "answer": 2,
+              "explanation": "\"contact IT Support at ext. 402\"."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "t1-w1",
+          "title": "Task 1: Respond to a Written Request (Email công sở — 100+ từ)",
+          "minWords": 100,
+          "prompt": "You received an email from a new colleague, Daniel, asking about the company's onboarding week and remote work policy.\nDirections: Respond to Daniel's email. In your email, give TWO pieces of information about onboarding and answer ONE question about working remotely.",
+          "tips": "Văn phong công sở chuyên nghiệp, ngắn gọn, lịch sự (Dear Daniel, ... Best regards,)."
+        },
+        {
+          "id": "t1-w2",
+          "title": "Task 2: Write an Opinion Essay (300+ từ)",
+          "minWords": 250,
+          "prompt": "Some companies allow employees to work remotely full-time, while others require staff to work in the office every day.\nWhich approach do you think is better for both companies and employees? Support your opinion with specific reasons and examples.",
+          "tips": "Cấu trúc chuẩn TOEIC Writing: Thesis rõ ràng, 2–3 đoạn lý do có ví dụ công sở thực tế, kết bài súc tích."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "t1-s1",
+          "title": "Task 1: Read a Text Aloud (Đọc to đoạn thông báo)",
+          "prepSeconds": 30,
+          "speakSeconds": 45,
+          "prompt": "Read the following announcement clearly with natural stress and intonation:\n\"Welcome to the Annual Business Innovation Summit. Before our keynote speaker takes the stage at 9:30 AM, please enjoy complimentary coffee and pastries in the main lobby. Remember to silence your mobile phones during all sessions.\"",
+          "bullets": [
+            "Chú ý âm cuối (s/ed), ngắt nghỉ đúng dấu phẩy và dấu chấm"
+          ]
+        },
+        {
+          "id": "t1-s2",
+          "title": "Task 2: Propose a Solution (Đề xuất giải pháp — 60 giây)",
+          "prepSeconds": 45,
+          "speakSeconds": 60,
+          "prompt": "Voice message from a client: \"Hello, this is Helen from BrightTech. We ordered 20 office chairs from your company last week for our new branch opening tomorrow, but only 12 chairs arrived today and two of them have broken wheels. Please call me back as soon as possible with a solution.\"",
+          "bullets": [
+            "Xin lỗi chân thành & xác nhận vấn đề",
+            "Đưa giải pháp giao bù gấp ngay hôm nay/sáng mai",
+            "Đề nghị giảm giá hoặc miễn phí vận chuyển"
+          ]
+        },
+        {
+          "id": "t1-s3",
+          "title": "Task 3: Express an Opinion (Trình bày quan điểm — 60 giây)",
+          "prepSeconds": 30,
+          "speakSeconds": 60,
+          "prompt": "Do you agree or disagree with the following statement? \"A high salary is the most important factor when choosing a job.\" Give specific reasons and examples.",
+          "bullets": [
+            "Nêu lập trường trong 5 giây đầu",
+            "Đưa 2 lý do rõ ràng kèm ví dụ"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "toeic-02",
+    "title": "TOEIC Đề 02: Thương mại điện tử, Logistics & Chăm sóc khách hàng",
+    "type": "TOEIC",
+    "year": "ETS 2025–2026",
+    "description": "Bám sát bối cảnh E-commerce, vận chuyển lô hàng, đổi trả sản phẩm và nâng cao trải nghiệm khách hàng trong đề ETS gần đây.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "t2-l1",
+          "title": "Part 3: Customer Service Call (Order Delay)",
+          "instruction": "Listen to a phone call between a customer and a support agent.",
+          "transcript": "Agent: Thank you for calling SwiftShop Customer Support, this is Anna. How can I help you? Man: Hi Anna, I ordered a wireless keyboard on Tuesday with express shipping, but the tracking link still shows it is sitting at your warehouse. Agent: Let me check your order number. Ah, I apologize—our courier experienced a brief bottleneck due to holiday volume. I have upgraded your package to overnight delivery at no extra charge, and I am issuing a ten-dollar voucher for your next purchase.",
+          "questions": [
+            {
+              "id": "t2-lq1",
+              "question": "Why is the man calling customer support?",
+              "options": [
+                "His keyboard arrived broken",
+                "His express shipment has not left the warehouse",
+                "He was charged twice",
+                "He wants to cancel his membership"
+              ],
+              "answer": 1,
+              "explanation": "\"the tracking link still shows it is sitting at your warehouse\"."
+            },
+            {
+              "id": "t2-lq2",
+              "question": "What caused the shipping delay?",
+              "options": [
+                "A storm at the port",
+                "Holiday volume bottleneck at the courier",
+                "An incorrect address",
+                "Out-of-stock inventory"
+              ],
+              "answer": 1,
+              "explanation": "\"bottleneck due to holiday volume\"."
+            },
+            {
+              "id": "t2-lq3",
+              "question": "What compensation does Anna offer?",
+              "options": [
+                "A full cash refund",
+                "Overnight delivery upgrade and a $10 voucher",
+                "A free mouse",
+                "One year of free shipping"
+              ],
+              "answer": 1,
+              "explanation": "Nâng cấp giao hàng qua đêm miễn phí + voucher 10 đô la."
+            }
+          ]
+        },
+        {
+          "id": "t2-l2",
+          "title": "Part 3: Warehouse & Supply Chain Meeting",
+          "instruction": "Listen to two operations managers discussing stock.",
+          "transcript": "Woman: Kevin, our summer linen shirts are selling twice as fast as forecasted. We will run out of medium and large sizes by Friday. Man: I already contacted our supplier in Da Nang. They can dispatch a rush batch of 500 units by Thursday afternoon if we approve the air freight fee. Woman: Go ahead and approve it—losing sales during peak season would cost far more than express freight.",
+          "questions": [
+            {
+              "id": "t2-lq4",
+              "question": "What is the main issue with the summer linen shirts?",
+              "options": [
+                "Defective stitching",
+                "They are selling faster than expected and running low",
+                "Customers are returning them",
+                "Prices are too high"
+              ],
+              "answer": 1,
+              "explanation": "Bán nhanh gấp đôi dự báo và sắp hết size M, L."
+            },
+            {
+              "id": "t2-lq5",
+              "question": "How will the rush batch be delivered?",
+              "options": [
+                "By sea freight",
+                "By air freight",
+                "By rail",
+                "By local courier van"
+              ],
+              "answer": 1,
+              "explanation": "\"if we approve the air freight fee\"."
+            },
+            {
+              "id": "t2-lq6",
+              "question": "Why does the woman approve the extra fee?",
+              "options": [
+                "Air freight is discounted this week",
+                "Missing peak-season sales would be more costly",
+                "The supplier offered a refund",
+                "Warehouse rent is rising"
+              ],
+              "answer": 1,
+              "explanation": "Mất doanh số mùa cao điểm sẽ tốn kém hơn phí vận chuyển hàng không."
+            }
+          ]
+        },
+        {
+          "id": "t2-l3",
+          "title": "Part 4: Store Loyalty Program Announcement",
+          "instruction": "Listen to an in-store announcement at a retail store.",
+          "transcript": "Attention FreshMart shoppers! Download our newly redesigned FreshMart mobile app today to earn double loyalty points on all organic produce and bakery items through Sunday. App members also enjoy digital receipts, exclusive weekly coupons, and priority self-checkout lanes. Stop by the customer service counter near Exit 2 if you need assistance setting up your account.",
+          "questions": [
+            {
+              "id": "t2-lq7",
+              "question": "What items earn double loyalty points through Sunday?",
+              "options": [
+                "Electronics and toys",
+                "Organic produce and bakery items",
+                "Beverages only",
+                "Household appliances"
+              ],
+              "answer": 1,
+              "explanation": "\"all organic produce and bakery items\"."
+            },
+            {
+              "id": "t2-lq8",
+              "question": "Which perk is included for app members?",
+              "options": [
+                "Free home delivery on all orders",
+                "Priority self-checkout lanes",
+                "Complimentary coffee",
+                "Extended parking hours"
+              ],
+              "answer": 1,
+              "explanation": "\"digital receipts, exclusive weekly coupons, and priority self-checkout lanes\"."
+            },
+            {
+              "id": "t2-lq9",
+              "question": "Where can shoppers get help with the app?",
+              "options": [
+                "At the bakery",
+                "At the customer service counter near Exit 2",
+                "At the parking entrance",
+                "Online only"
+              ],
+              "answer": 1,
+              "explanation": "\"customer service counter near Exit 2\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "t2-r1",
+          "title": "Part 5: Incomplete Sentences (Business & Logistics)",
+          "content": "Select the best option (A, B, C, or D) to complete each TOEIC sentence.",
+          "questions": [
+            {
+              "id": "t2-rq1",
+              "question": "Customers who are dissatisfied with their purchase may request a full _______ within 30 days.",
+              "options": [
+                "refund",
+                "revenue",
+                "tariff",
+                "dividend"
+              ],
+              "answer": 0,
+              "explanation": "Cụm cố định: \"request a full refund\" (yêu cầu hoàn tiền đầy đủ)."
+            },
+            {
+              "id": "t2-rq2",
+              "question": "Our logistics partner guarantees that all perishable goods are stored _______ strict temperature control.",
+              "options": [
+                "under",
+                "among",
+                "between",
+                "onto"
+              ],
+              "answer": 0,
+              "explanation": "Cụm chuẩn: \"under strict temperature control\"."
+            },
+            {
+              "id": "t2-rq3",
+              "question": "The marketing campaign was so _______ that online orders tripled in two weeks.",
+              "options": [
+                "success",
+                "succeed",
+                "successful",
+                "successfully"
+              ],
+              "answer": 2,
+              "explanation": "Sau động từ \"was so\" cần tính từ \"successful\"."
+            },
+            {
+              "id": "t2-rq4",
+              "question": "Before mass production begins, engineers must inspect the _______ for any safety flaws.",
+              "options": [
+                "prototype",
+                "clientele",
+                "franchise",
+                "subsidiary"
+              ],
+              "answer": 0,
+              "explanation": "Kiểm tra nguyên mẫu (prototype) trước khi sản xuất hàng loạt."
+            }
+          ]
+        },
+        {
+          "id": "t2-r2",
+          "title": "Part 7: E-Commerce Return Policy & Customer Chat",
+          "content": "VELO HOME GOODS — RETURN & EXCHANGE POLICY\nItems purchased on velohome.com may be returned within 14 days of delivery for a full refund or free exchange, provided they remain unused in original packaging. Defective or damaged items qualify for complimentary return shipping; for change-of-mind returns, a flat $6 shipping fee is deducted from the refund.\n\nLIVE CHAT EXCERPT:\nCustomer (Minh, 2:14 PM): Hi, I received my ceramic vase today (#VH-8841), but there is a crack along the handle.\nAgent (Chloe, 2:15 PM): I am very sorry about that, Minh! Could you upload a quick photo of the crack? Once verified, I will dispatch a replacement today with zero shipping fees, and you do not even need to ship the broken vase back.",
+          "questions": [
+            {
+              "id": "t2-rq5",
+              "question": "Under what condition is a $6 return fee charged?",
+              "options": [
+                "When the item arrives damaged",
+                "When the customer simply changes their mind",
+                "When returning within 7 days",
+                "When requesting an exchange"
+              ],
+              "answer": 1,
+              "explanation": "\"for change-of-mind returns, a flat $6 shipping fee is deducted\"."
+            },
+            {
+              "id": "t2-rq6",
+              "question": "What is wrong with Minh's order?",
+              "options": [
+                "Wrong color was sent",
+                "The vase has a crack on the handle",
+                "It arrived two weeks late",
+                "The packaging was missing"
+              ],
+              "answer": 1,
+              "explanation": "\"there is a crack along the handle\"."
+            },
+            {
+              "id": "t2-rq7",
+              "question": "What does Chloe ask Minh to do first?",
+              "options": [
+                "Mail the vase back immediately",
+                "Upload a photo of the damage",
+                "Pay $6 for shipping",
+                "Visit a local store"
+              ],
+              "answer": 1,
+              "explanation": "\"Could you upload a quick photo of the crack?\""
+            },
+            {
+              "id": "t2-rq8",
+              "question": "Does Minh need to return the broken vase?",
+              "options": [
+                "Yes, within 14 days",
+                "Yes, in original packaging",
+                "No, he does not need to ship it back",
+                "Only if he wants a refund"
+              ],
+              "answer": 2,
+              "explanation": "\"you do not even need to ship the broken vase back\"."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "t2-w1",
+          "title": "Task 1: Respond to a Customer Complaint Email (100+ từ)",
+          "minWords": 100,
+          "prompt": "A customer emailed your online store complaining that their express delivery arrived four days late and one item was missing.\nDirections: Write a professional reply email. Apologize for the inconvenience, explain ONE action you will take to fix the missing item, and offer ONE goodwill gesture.",
+          "tips": "Dùng ngôn ngữ chăm sóc khách hàng lịch sự: We sincerely apologize for..., Rest assured that..., As a token of our appreciation..."
+        },
+        {
+          "id": "t2-w2",
+          "title": "Task 2: Write an Opinion Essay (250+ từ)",
+          "minWords": 250,
+          "prompt": "With the rapid growth of e-commerce, many people prefer shopping online rather than visiting physical retail stores.\nDo you think online shopping will eventually replace traditional brick-and-mortar stores? Explain your opinion with reasons and examples.",
+          "tips": "So sánh trải nghiệm thử trực tiếp, giao tiếp tại cửa hàng với sự tiện lợi và giá cả của mua sắm online."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "t2-s1",
+          "title": "Task 1: Read a Text Aloud",
+          "prepSeconds": 30,
+          "speakSeconds": 45,
+          "prompt": "Read the following customer message aloud:\n\"Thank you for shopping at EcoStyle Boutique. All items purchased during our winter clearance sale are eligible for store credit or size exchanges within fourteen days. Please present your digital receipt at any checkout counter.\"",
+          "bullets": [
+            "Đọc rõ ràng, tốc độ vừa phải, nhấn trọng âm đúng từ khóa"
+          ]
+        },
+        {
+          "id": "t2-s2",
+          "title": "Task 2: Propose a Solution (60 giây)",
+          "prepSeconds": 45,
+          "speakSeconds": 60,
+          "prompt": "Voice message from a store manager: \"Hi, our online store has seen a 30% drop in repeat customers this quarter. Customers say shipping takes too long and our return policy is confusing. What steps should we take to win back customer loyalty?\"",
+          "bullets": [
+            "Đề xuất 2 giải pháp cụ thể: hợp tác đơn vị vận chuyển nhanh hơn + đơn giản hóa quy trình đổi trả & tặng điểm thành viên"
+          ]
+        },
+        {
+          "id": "t2-s3",
+          "title": "Task 3: Express an Opinion (60 giây)",
+          "prepSeconds": 30,
+          "speakSeconds": 60,
+          "prompt": "When buying a product online, what is more important to you: customer reviews or a well-known brand name? Explain your preference.",
+          "bullets": [
+            "Chọn 1 phương án rõ ràng và giải thích bằng trải nghiệm mua sắm thực tế"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "toeic-03",
+    "title": "TOEIC Đề 03: Tài chính Doanh nghiệp, Hội nghị & Hệ thống IT",
+    "type": "TOEIC",
+    "year": "ETS 2025–2026",
+    "description": "Đề luyện 4 kỹ năng ETS TOEIC chủ đề ngân sách, kiểm toán, tổ chức hội nghị quốc tế và chuyển đổi số doanh nghiệp.",
+    "listening": {
+      "durationMinutes": 15,
+      "sections": [
+        {
+          "id": "t3-l1",
+          "title": "Part 3: Finance & Budget Review",
+          "instruction": "Listen to a conversation between a finance analyst and a manager.",
+          "transcript": "Woman: David, I noticed a discrepancy in the third-quarter travel expenditure report. Our Tokyo conference costs were twenty percent higher than budgeted. Man: That's because we booked flights during peak season after the keynote speaker changed dates. On the bright side, our digital marketing costs came in well under budget, so the overall department budget still has a small surplus. Woman: Good to know—let's note that clearly before the board meeting tomorrow.",
+          "questions": [
+            {
+              "id": "t3-lq1",
+              "question": "Why did the Tokyo conference exceed its travel budget?",
+              "options": [
+                "Hotel rates doubled unexpectedly",
+                "Flights were booked in peak season after a schedule change",
+                "More staff attended than planned",
+                "Currency exchange rates dropped"
+              ],
+              "answer": 1,
+              "explanation": "\"booked flights during peak season after the keynote speaker changed dates\"."
+            },
+            {
+              "id": "t3-lq2",
+              "question": "What is the overall status of the department budget?",
+              "options": [
+                "It has a serious deficit",
+                "It has a small surplus",
+                "It is frozen until next year",
+                "It needs external funding"
+              ],
+              "answer": 1,
+              "explanation": "\"the overall department budget still has a small surplus\"."
+            },
+            {
+              "id": "t3-lq3",
+              "question": "What event is taking place tomorrow?",
+              "options": [
+                "An IT audit",
+                "A board meeting",
+                "A staff recruitment fair",
+                "A product launch"
+              ],
+              "answer": 1,
+              "explanation": "\"before the board meeting tomorrow\"."
+            }
+          ]
+        },
+        {
+          "id": "t3-l2",
+          "title": "Part 3: Conference Venue Planning",
+          "instruction": "Listen to two event coordinators talking at a hotel.",
+          "transcript": "Man: We already have 280 confirmed RSVPs for next month's FinTech Summit, which exceeds the capacity of the Lotus Hall. Woman: I spoke with the hotel concierge this morning. The Grand Ballroom is available on the same date and seats up to 400 guests, plus it includes upgraded projectors and a stage for panel debates. Man: Let's reserve the Grand Ballroom immediately and update the digital itinerary on our website.",
+          "questions": [
+            {
+              "id": "t3-lq4",
+              "question": "Why do the coordinators need to change the venue?",
+              "options": [
+                "The Lotus Hall is under renovation",
+                "Confirmed registrations exceed the Lotus Hall's capacity",
+                "The projector broke",
+                "The hotel increased prices"
+              ],
+              "answer": 1,
+              "explanation": "280 lượt xác nhận vượt sức chứa của Lotus Hall."
+            },
+            {
+              "id": "t3-lq5",
+              "question": "How many guests can the Grand Ballroom hold?",
+              "options": [
+                "200",
+                "280",
+                "350",
+                "400"
+              ],
+              "answer": 3,
+              "explanation": "\"seats up to 400 guests\"."
+            },
+            {
+              "id": "t3-lq6",
+              "question": "What will the man do next?",
+              "options": [
+                "Cancel catering",
+                "Reserve the ballroom and update the online itinerary",
+                "Call every guest individually",
+                "Hire a new speaker"
+              ],
+              "answer": 1,
+              "explanation": "Đặt Grand Ballroom và cập nhật lịch trình trên website."
+            }
+          ]
+        },
+        {
+          "id": "t3-l3",
+          "title": "Part 4: Business News Brief (Merger & Expansion)",
+          "instruction": "Listen to a business radio report.",
+          "transcript": "In business news today, Pacific Solar and GreenGrid Energy have announced a strategic merger aimed at accelerating renewable power projects across Southeast Asia. The combined company will retain its headquarters in Singapore while opening a new research subsidiary in Ho Chi Minh City next spring. Analysts expect the partnership to streamline procurement costs and expand market share by fifteen percent within two years.",
+          "questions": [
+            {
+              "id": "t3-lq7",
+              "question": "What is the goal of the merger?",
+              "options": [
+                "Entering the food industry",
+                "Accelerating renewable energy projects in Southeast Asia",
+                "Closing overseas branches",
+                "Selling electric cars"
+              ],
+              "answer": 1,
+              "explanation": "\"accelerating renewable power projects across Southeast Asia\"."
+            },
+            {
+              "id": "t3-lq8",
+              "question": "Where will the new research subsidiary open?",
+              "options": [
+                "Singapore",
+                "Tokyo",
+                "Ho Chi Minh City",
+                "Bangkok"
+              ],
+              "answer": 2,
+              "explanation": "\"opening a new research subsidiary in Ho Chi Minh City next spring\"."
+            },
+            {
+              "id": "t3-lq9",
+              "question": "What growth do analysts predict within two years?",
+              "options": [
+                "5% market share growth",
+                "15% market share growth",
+                "25% staff reduction",
+                "50% price drop"
+              ],
+              "answer": 1,
+              "explanation": "\"expand market share by fifteen percent within two years\"."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMinutes": 20,
+      "passages": [
+        {
+          "id": "t3-r1",
+          "title": "Part 5: Incomplete Sentences (Finance & Corporate Strategy)",
+          "content": "Choose the best answer (A, B, C, or D) to complete each sentence.",
+          "questions": [
+            {
+              "id": "t3-rq1",
+              "question": "The external audit found no _______ in the company's annual tax filings.",
+              "options": [
+                "discrepancies",
+                "amenities",
+                "itineraries",
+                "souvenirs"
+              ],
+              "answer": 0,
+              "explanation": "Kiểm toán không phát hiện sai lệch (discrepancies) trong hồ sơ thuế."
+            },
+            {
+              "id": "t3-rq2",
+              "question": "Had the team tested the software earlier, the system outage _______ prevented.",
+              "options": [
+                "would have been",
+                "will be",
+                "is being",
+                "had been"
+              ],
+              "answer": 0,
+              "explanation": "Đảo ngữ câu điều kiện loại 3: \"Had + S + V3, S + would have been + V3\"."
+            },
+            {
+              "id": "t3-rq3",
+              "question": "Switching to cloud hosting proved to be a highly _______ decision for the startup.",
+              "options": [
+                "cost-effective",
+                "contagious",
+                "perishable",
+                "sedentary"
+              ],
+              "answer": 0,
+              "explanation": "\"cost-effective decision\" = quyết định hiệu quả về chi phí."
+            },
+            {
+              "id": "t3-rq4",
+              "question": "All conference attendees are requested to RSVP _______ Friday to finalize catering numbers.",
+              "options": [
+                "prior to",
+                "in spite of",
+                "instead of",
+                "apart from"
+              ],
+              "answer": 0,
+              "explanation": "\"prior to Friday\" = trước thứ Sáu (trang trọng trong TOEIC)."
+            }
+          ]
+        },
+        {
+          "id": "t3-r2",
+          "title": "Part 7: Conference Invitation & Schedule",
+          "content": "ASIA-PACIFIC DIGITAL FINANCE FORUM 2026\nDate: May 18 | Venue: Saigon Convention Center, Hall A\n\nSchedule Highlights:\n• 08:30 – 09:15: Registration & Complimentary Refreshments\n• 09:15 – 10:15: Keynote Speech — \"AI in Modern Banking\" by Dr. Elena Cho\n• 10:30 – 12:00: Panel Discussion — \"Cybersecurity & Data Encryption\"\n• 13:30 – 15:00: Interactive Workshop — \"Cost-Effective Cloud Migration\"\n\nRegistration Fee: $120 standard | $85 early-bird (register before May 1). Groups of four or more from the same organization receive an additional 15% discount. All registered participants will receive digital slides and a certificate of attendance.",
+          "questions": [
+            {
+              "id": "t3-rq5",
+              "question": "Who is delivering the keynote speech?",
+              "options": [
+                "A local bank manager",
+                "Dr. Elena Cho",
+                "The convention center director",
+                "A cybersecurity lawyer"
+              ],
+              "answer": 1,
+              "explanation": "Keynote Speech do Dr. Elena Cho trình bày."
+            },
+            {
+              "id": "t3-rq6",
+              "question": "How much does a single early-bird ticket cost?",
+              "options": [
+                "$85",
+                "$100",
+                "$120",
+                "$150"
+              ],
+              "answer": 0,
+              "explanation": "\"$85 early-bird (register before May 1)\"."
+            },
+            {
+              "id": "t3-rq7",
+              "question": "How can a company qualify for an extra 15% discount?",
+              "options": [
+                "By sponsoring refreshments",
+                "By registering four or more staff together",
+                "By paying in cash",
+                "By attending only the morning sessions"
+              ],
+              "answer": 1,
+              "explanation": "\"Groups of four or more from the same organization receive an additional 15% discount.\""
+            },
+            {
+              "id": "t3-rq8",
+              "question": "What is included for all registered attendees?",
+              "options": [
+                "Hotel accommodation",
+                "Digital slides and a certificate of attendance",
+                "Printed textbooks",
+                "Airport shuttle vouchers"
+              ],
+              "answer": 1,
+              "explanation": "Câu cuối: slide bản số và giấy chứng nhận tham dự."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMinutes": 40,
+      "tasks": [
+        {
+          "id": "t3-w1",
+          "title": "Task 1: Respond to a Conference Inquiry Email (100+ từ)",
+          "minWords": 100,
+          "prompt": "A partner company emailed asking about ticket discounts, group registration, and whether presentation slides will be shared after the Asia-Pacific Digital Finance Forum.\nDirections: Write a professional response answering all three questions clearly and inviting them to register before the early-bird deadline.",
+          "tips": "Trả lời đủ 3 câu hỏi, nêu rõ ưu đãi nhóm ≥ 4 người và deadline đăng ký sớm."
+        },
+        {
+          "id": "t3-w2",
+          "title": "Task 2: Write an Opinion Essay (250+ từ)",
+          "minWords": 250,
+          "prompt": "Many businesses are investing heavily in employee training programs rather than hiring external specialists.\nDo you think it is better for companies to train existing staff or hire new experts? Give specific reasons and examples.",
+          "tips": "Phân tích lòng trung thành, hiểu văn hóa công ty so với góc nhìn mới từ chuyên gia bên ngoài."
+        }
+      ]
+    },
+    "speaking": {
+      "durationMinutes": 12,
+      "tasks": [
+        {
+          "id": "t3-s1",
+          "title": "Task 1: Read a Text Aloud",
+          "prepSeconds": 30,
+          "speakSeconds": 45,
+          "prompt": "Read the following business update aloud:\n\"Good morning, shareholders. We are pleased to report that third-quarter revenue rose by twelve percent, driven by strong international partnerships and our newly launched cloud platform. Thank you for your continued trust and support.\"",
+          "bullets": [
+            "Đọc dứt khoát, nhấn rõ số liệu (twelve percent) và cụm danh từ chính"
+          ]
+        },
+        {
+          "id": "t3-s2",
+          "title": "Task 2: Propose a Solution (60 giây)",
+          "prepSeconds": 45,
+          "speakSeconds": 60,
+          "prompt": "Voice message from an event coordinator: \"Hi, our keynote speaker for tomorrow's conference just had her flight delayed by five hours, so she cannot make the 9:15 AM opening slot. Over 300 guests are already registered. How should we adjust the schedule?\"",
+          "bullets": [
+            "Đề xuất đổi thứ tự: đẩy phiên Panel Discussion lên sáng, chuyển Keynote sang chiều hoặc tổ chức livestream tạm thời + thông báo nhanh qua email/màn hình sảnh"
+          ]
+        },
+        {
+          "id": "t3-s3",
+          "title": "Task 3: Express an Opinion (60 giây)",
+          "prepSeconds": 30,
+          "speakSeconds": 60,
+          "prompt": "Do you think attending in-person business conferences is still necessary when virtual webinars are much cheaper? Explain your opinion.",
+          "bullets": [
+            "Nêu rõ giá trị của networking trực tiếp so với sự tiết kiệm của hội thảo trực tuyến"
+          ]
+        }
+      ]
+    }
+  }
+]

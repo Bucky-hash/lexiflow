@@ -1,4 +1,10 @@
-import { VocabWord } from '../types';
+import {
+  AiSkillFeedback,
+  ExamSpeakingTask,
+  ExamType,
+  ExamWritingTask,
+  VocabWord,
+} from '../types';
 
 export interface GeminiEnrichmentResult {
   id: string;
@@ -119,4 +125,102 @@ Hãy trả về JSON dạng {"mnemonic": "..."} gồm 1 mẹo nhớ ngắn gọn
 
   const res = await callGeminiJson<{ mnemonic: string }>(apiKey, model, prompt);
   return res.mnemonic || '';
+}
+
+export async function gradeWritingTask(
+  examType: ExamType,
+  task: ExamWritingTask,
+  userText: string,
+  apiKey: string,
+  model = 'gemini-2.5-flash'
+): Promise<AiSkillFeedback> {
+  const maxScore = examType === 'VSTEP' ? 10 : 200;
+  const rubric =
+    examType === 'VSTEP'
+      ? 'Chấm theo thang 10.0 của VSTEP (4 tiêu chí: Task Fulfillment, Organization, Vocabulary, Grammar; quy đổi B1: 4.0-5.5, B2: 6.0-8.0, C1: 8.5-10).'
+      : 'Chấm theo thang 200 của TOEIC Writing (4 tiêu chí: Task Completion, Organization & Coherence, Vocabulary, Grammar & Mechanics).';
+
+  const prompt = `Bạn là giám khảo chấm thi ${examType} chuyên nghiệp.
+${rubric}
+
+Đề bài (${task.title}, yêu cầu tối thiểu ${task.minWords} từ):
+${task.prompt}
+
+Bài làm của thí sinh:
+"""
+${userText}
+"""
+
+Hãy trả về JSON đúng cấu trúc sau (nhận xét bằng tiếng Việt rõ ràng, dễ hiểu, sát thực tế; sampleUpgrade viết bằng tiếng Anh trình độ B2-C1):
+{
+  "taskId": "${task.id}",
+  "score": number (từ 0 đến ${maxScore}),
+  "maxScore": ${maxScore},
+  "bandLevel": "string (ví dụ: B1, B2, C1 hoặc TOEIC Level 6)",
+  "overallComment": "string (nhận xét tổng quan 2-3 câu tiếng Việt)",
+  "criteria": [
+    {"name": "Task Fulfillment", "score": number, "comment": "string"},
+    {"name": "Organization", "score": number, "comment": "string"},
+    {"name": "Vocabulary", "score": number, "comment": "string"},
+    {"name": "Grammar", "score": number, "comment": "string"}
+  ],
+  "strengths": ["string", "string"],
+  "improvements": ["string", "string"],
+  "corrections": [
+    {"original": "cụm sai trong bài", "fixed": "cách sửa chuẩn", "reason": "giải thích ngắn tiếng Việt"}
+  ],
+  "sampleUpgrade": "string (1 đoạn mẫu nâng cấp hay hơn dựa trên ý của thí sinh)"
+}`;
+
+  const res = await callGeminiJson<AiSkillFeedback>(apiKey, model, prompt);
+  return { ...res, taskId: task.id, maxScore };
+}
+
+export async function gradeSpeakingTask(
+  examType: ExamType,
+  task: ExamSpeakingTask,
+  transcript: string,
+  apiKey: string,
+  model = 'gemini-2.5-flash'
+): Promise<AiSkillFeedback> {
+  const maxScore = examType === 'VSTEP' ? 10 : 200;
+  const rubric =
+    examType === 'VSTEP'
+      ? 'Chấm theo thang 10.0 của VSTEP Speaking (4 tiêu chí: Fluency & Coherence, Vocabulary, Grammar, Topic Development / Naturalness; quy đổi B1: 4.0-5.5, B2: 6.0-8.0, C1: 8.5-10).'
+      : 'Chấm theo thang 200 của TOEIC Speaking (4 tiêu chí: Delivery & Fluency, Content & Relevance, Vocabulary, Grammar).';
+
+  const prompt = `Bạn là giám khảo chấm thi Speaking ${examType} chuyên nghiệp.
+${rubric}
+
+Đề bài (${task.title}):
+${task.prompt}
+
+Bản gỡ băng (transcript) câu trả lời nói của thí sinh:
+"""
+${transcript}
+"""
+
+Hãy trả về JSON đúng cấu trúc sau (nhận xét tiếng Việt, sampleUpgrade tiếng Anh tự nhiên trình độ B2-C1):
+{
+  "taskId": "${task.id}",
+  "score": number (từ 0 đến ${maxScore}),
+  "maxScore": ${maxScore},
+  "bandLevel": "string (ví dụ: B1, B2, C1)",
+  "overallComment": "string (nhận xét tổng quan 2-3 câu tiếng Việt)",
+  "criteria": [
+    {"name": "Fluency & Coherence", "score": number, "comment": "string"},
+    {"name": "Content & Ideas", "score": number, "comment": "string"},
+    {"name": "Vocabulary", "score": number, "comment": "string"},
+    {"name": "Grammar", "score": number, "comment": "string"}
+  ],
+  "strengths": ["string", "string"],
+  "improvements": ["string", "string"],
+  "corrections": [
+    {"original": "cụm chưa tự nhiên/sai", "fixed": "cách nói tự nhiên hơn", "reason": "giải thích ngắn tiếng Việt"}
+  ],
+  "sampleUpgrade": "string (bài nói mẫu tự nhiên, mạch lạc trình độ B2-C1)"
+}`;
+
+  const res = await callGeminiJson<AiSkillFeedback>(apiKey, model, prompt);
+  return { ...res, taskId: task.id, maxScore };
 }

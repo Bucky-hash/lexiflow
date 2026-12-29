@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   BookMarked,
+  ClipboardCheck,
   Upload,
   Settings,
   Sun,
@@ -12,12 +13,22 @@ import {
 import { User } from 'firebase/auth';
 import {
   AppSettings,
+  ExamAttemptRecord,
+  ExamSkill,
   ImportBatchRecord,
+  MockExam,
   ReviewMode,
   UserStats,
   VocabLevel,
   VocabWord,
 } from './types';
+import {
+  deleteCustomExam,
+  loadAllExams,
+  loadExamAttempts,
+  saveCustomExam,
+  saveExamAttempt,
+} from './services/examStorage';
 import {
   deleteLocalWord,
   deleteLocalWordsBatch,
@@ -53,8 +64,10 @@ import { Notebook, NotebookFilter } from './components/Notebook';
 import { ImportExport } from './components/ImportExport';
 import { SettingsView } from './components/SettingsView';
 import { ReviewSession } from './components/ReviewSession';
+import { MockTestHub } from './components/MockTestHub';
+import { MockTestRunner } from './components/MockTestRunner';
 
-type TabId = 'dashboard' | 'notebook' | 'import' | 'settings';
+type TabId = 'dashboard' | 'notebook' | 'exams' | 'import' | 'settings';
 
 export function App() {
   const [tab, setTab] = useState<TabId>('dashboard');
@@ -68,6 +81,12 @@ export function App() {
   const [activeReview, setActiveReview] = useState<{
     words: VocabWord[];
     mode: ReviewMode;
+  } | null>(null);
+  const [exams, setExams] = useState<MockExam[]>([]);
+  const [examAttempts, setExamAttempts] = useState<ExamAttemptRecord[]>(() => loadExamAttempts());
+  const [activeExam, setActiveExam] = useState<{
+    exam: MockExam;
+    skills: ExamSkill[];
   } | null>(null);
   const [enrichingProgress, setEnrichingProgress] = useState<{
     done: number;
@@ -92,6 +111,10 @@ export function App() {
   }, [settings.theme]);
 
   const [pendingVstepSync, setPendingVstepSync] = useState<VocabWord[]>([]);
+
+  useEffect(() => {
+    loadAllExams().then(setExams);
+  }, []);
 
   useEffect(() => {
     loadSeedVocabIfEmpty().then(({ words: loaded, vstepUpdated }) => {
@@ -415,7 +438,8 @@ export function App() {
   const navItems: { id: TabId; label: string; icon: React.FC<{ className?: string }> }[] = [
     { id: 'dashboard', label: 'Trang chủ', icon: LayoutDashboard },
     { id: 'notebook', label: 'Sổ tay', icon: BookMarked },
-    { id: 'import', label: 'Import / CSV', icon: Upload },
+    { id: 'exams', label: 'Thi thử', icon: ClipboardCheck },
+    { id: 'import', label: 'Import', icon: Upload },
     { id: 'settings', label: 'Cài đặt', icon: Settings },
   ];
 
@@ -438,10 +462,11 @@ export function App() {
                 type="button"
                 onClick={() => {
                   setActiveReview(null);
+                  setActiveExam(null);
                   setTab(id);
                 }}
                 className={`flex w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-sm font-extrabold uppercase tracking-wide transition ${
-                  !activeReview && tab === id
+                  !activeReview && !activeExam && tab === id
                     ? 'border-[#1CB0F6] bg-[#1CB0F6]/12 text-[#1899D6] dark:bg-[#1CB0F6]/20 dark:text-[#66d1ff]'
                     : 'border-transparent text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/70'
                 }`}
@@ -514,6 +539,19 @@ export function App() {
                 onGenerateMnemonic={handleGenerateMnemonic}
                 onExit={() => setActiveReview(null)}
               />
+            ) : activeExam ? (
+              <MockTestRunner
+                exam={activeExam.exam}
+                skills={activeExam.skills}
+                accent={settings.voiceAccent}
+                geminiApiKey={settings.geminiApiKey}
+                geminiModel={settings.geminiModel}
+                onSaveAttempt={(att) => {
+                  const next = saveExamAttempt(att);
+                  setExamAttempts(next);
+                }}
+                onExit={() => setActiveExam(null)}
+              />
             ) : (
               <>
                 {tab === 'dashboard' && (
@@ -540,6 +578,23 @@ export function App() {
                     onEnrichWords={handleEnrichWords}
                     onGenerateMnemonic={handleGenerateMnemonic}
                     enrichingProgress={enrichingProgress}
+                  />
+                )}
+                {tab === 'exams' && (
+                  <MockTestHub
+                    exams={exams}
+                    attempts={examAttempts}
+                    onStartExam={(exam, skills) => setActiveExam({ exam, skills })}
+                    onImportExams={(newExams) => {
+                      for (const ex of newExams) saveCustomExam(ex);
+                      loadAllExams().then(setExams);
+                      showToast(`Đã thêm ${newExams.length} đề thi mới`);
+                    }}
+                    onDeleteCustomExam={(id) => {
+                      deleteCustomExam(id);
+                      loadAllExams().then(setExams);
+                      showToast('Đã xóa đề thi tự import');
+                    }}
                   />
                 )}
                 {tab === 'import' && (
@@ -581,9 +636,9 @@ export function App() {
         </div>
       </div>
 
-      {!activeReview && (
+      {!activeReview && !activeExam && (
         <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t-2 border-slate-200/80 bg-white/95 backdrop-blur-md md:hidden dark:border-slate-800/80 dark:bg-slate-900/95">
-          <div className="grid grid-cols-4">
+          <div className="grid grid-cols-5">
             {navItems.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
