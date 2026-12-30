@@ -95,15 +95,15 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#1CB0F6]/15 px-3 py-1 text-xs font-extrabold text-[#1899D6] dark:text-[#66d1ff]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2942]/10 px-3 py-1 text-xs font-extrabold text-[#0f2942] dark:bg-sky-500/20 dark:text-sky-300">
             <FileCheck2 className="h-3.5 w-3.5" />
-            Phòng thi thử chuẩn Study4 — 4 Kỹ năng
+            Phòng thi máy tính mô phỏng thật (CBT) — VSTEP & TOEIC
           </div>
           <h2 className="mt-2 text-xl font-extrabold text-slate-900 dark:text-white">
-            Thư viện đề thi VSTEP & TOEIC ({exams.length} đề)
+            Thư viện đề thi VSTEP & TOEIC ({exams.length} đề chính thức)
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Tự chấm điểm Nghe & Đọc ngay lập tức • Chấm điểm & phân tích chi tiết Viết & Nói bằng Gemini AI
+            Mô phỏng phòng thi máy tính chuẩn • Kiểm tra tai nghe/micro • Nghe 1 lần • Split-screen Reading/Writing • AI chấm Viết & Nói
           </p>
         </div>
 
@@ -283,68 +283,89 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({
                   </p>
 
                   <div className="mt-3.5 grid grid-cols-4 gap-2 text-center text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                    <div className="rounded-xl bg-slate-50 py-1.5 dark:bg-slate-800/70">
+                    <div className={`rounded-xl py-1.5 ${c.l > 0 ? 'bg-slate-50 dark:bg-slate-800/70' : 'bg-slate-50/40 text-slate-400 dark:bg-slate-800/30 dark:text-slate-600'}`}>
                       🎧 {c.l} câu
                     </div>
-                    <div className="rounded-xl bg-slate-50 py-1.5 dark:bg-slate-800/70">
+                    <div className={`rounded-xl py-1.5 ${c.r > 0 ? 'bg-slate-50 dark:bg-slate-800/70' : 'bg-slate-50/40 text-slate-400 dark:bg-slate-800/30 dark:text-slate-600'}`}>
                       📖 {c.r} câu
                     </div>
-                    <div className="rounded-xl bg-slate-50 py-1.5 dark:bg-slate-800/70">
+                    <div className={`rounded-xl py-1.5 ${c.w > 0 ? 'bg-slate-50 dark:bg-slate-800/70' : 'bg-slate-50/40 text-slate-400 dark:bg-slate-800/30 dark:text-slate-600'}`}>
                       ✍️ {c.w} bài
                     </div>
-                    <div className="rounded-xl bg-slate-50 py-1.5 dark:bg-slate-800/70">
+                    <div className={`rounded-xl py-1.5 ${c.s > 0 ? 'bg-slate-50 dark:bg-slate-800/70' : 'bg-slate-50/40 text-slate-400 dark:bg-slate-800/30 dark:text-slate-600'}`}>
                       🎙️ {c.s} phần
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-2 border-t-2 border-slate-100 pt-4 dark:border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onStartExam(exam, ['listening', 'reading', 'writing', 'speaking'])
-                    }
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#46A302] bg-[#58CC02] py-3 text-xs font-extrabold tracking-wide text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0"
-                  >
-                    <Play className="h-4 w-4 fill-current" />
-                    Thi Full 4 Kỹ năng
-                  </button>
+                {(() => {
+                  const availableSkills: ExamSkill[] = [];
+                  if (c.l > 0) availableSkills.push('listening');
+                  if (c.r > 0) availableSkills.push('reading');
+                  if (c.w > 0) availableSkills.push('writing');
+                  if (c.s > 0) availableSkills.push('speaking');
+                  const mainLabel =
+                    availableSkills.length === 4
+                      ? 'Vào phòng thi Full 4 Kỹ năng'
+                      : availableSkills.includes('listening') && availableSkills.includes('reading')
+                        ? 'Vào phòng thi Listening & Reading'
+                        : availableSkills.includes('speaking') && availableSkills.includes('writing')
+                          ? 'Vào phòng thi Speaking & Writing'
+                          : 'Vào phòng thi';
 
-                  <div className="grid grid-cols-4 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => onStartExam(exam, ['listening'])}
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#1CB0F6] hover:text-[#1899D6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    >
-                      <Headphones className="h-3.5 w-3.5" />
-                      Nghe
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onStartExam(exam, ['reading'])}
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#58CC02] hover:text-[#46A302] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" />
-                      Đọc
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onStartExam(exam, ['writing'])}
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#CE82FF] hover:text-purple-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    >
-                      <PenTool className="h-3.5 w-3.5" />
-                      Viết
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onStartExam(exam, ['speaking'])}
-                      className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#FF9600] hover:text-[#CC7800] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    >
-                      <Mic className="h-3.5 w-3.5" />
-                      Nói
-                    </button>
-                  </div>
-                </div>
+                  return (
+                    <div className="mt-4 space-y-2 border-t-2 border-slate-100 pt-4 dark:border-slate-800">
+                      <button
+                        type="button"
+                        disabled={availableSkills.length === 0}
+                        onClick={() => onStartExam(exam, availableSkills)}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#0a1d30] bg-[#0f2942] py-3 text-xs font-extrabold tracking-wide text-white uppercase transition hover:bg-[#173b5e] active:translate-y-[2px] active:border-b-0 disabled:opacity-40"
+                      >
+                        <Play className="h-4 w-4 fill-current" />
+                        {mainLabel}
+                      </button>
+
+                      <div className="grid grid-cols-4 gap-1.5">
+                        <button
+                          type="button"
+                          disabled={c.l === 0}
+                          onClick={() => onStartExam(exam, ['listening'])}
+                          className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#1CB0F6] hover:text-[#1899D6] disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          <Headphones className="h-3.5 w-3.5" />
+                          Nghe
+                        </button>
+                        <button
+                          type="button"
+                          disabled={c.r === 0}
+                          onClick={() => onStartExam(exam, ['reading'])}
+                          className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#58CC02] hover:text-[#46A302] disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" />
+                          Đọc
+                        </button>
+                        <button
+                          type="button"
+                          disabled={c.w === 0}
+                          onClick={() => onStartExam(exam, ['writing'])}
+                          className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#CE82FF] hover:text-purple-600 disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          <PenTool className="h-3.5 w-3.5" />
+                          Viết
+                        </button>
+                        <button
+                          type="button"
+                          disabled={c.s === 0}
+                          onClick={() => onStartExam(exam, ['speaking'])}
+                          className="inline-flex items-center justify-center gap-1 rounded-xl border-2 border-slate-200 bg-white py-2 text-[11px] font-extrabold text-slate-700 hover:border-[#FF9600] hover:text-[#CC7800] disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          <Mic className="h-3.5 w-3.5" />
+                          Nói
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             );
           })}

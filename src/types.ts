@@ -76,7 +76,9 @@ export type ExamSkill = 'listening' | 'reading' | 'writing' | 'speaking';
 
 export interface ExamMcqQuestion {
   id: string;
+  number?: number;
   question: string;
+  imageUrl?: string;
   options: string[];
   answer: number;
   explanation: string;
@@ -84,15 +86,18 @@ export interface ExamMcqQuestion {
 
 export interface ExamListeningSection {
   id: string;
+  partLabel?: string;
   title: string;
   instruction: string;
   transcript: string;
   audioUrl?: string;
+  graphicText?: string;
   questions: ExamMcqQuestion[];
 }
 
 export interface ExamReadingPassage {
   id: string;
+  partLabel?: string;
   title: string;
   content: string;
   questions: ExamMcqQuestion[];
@@ -102,6 +107,8 @@ export interface ExamWritingTask {
   id: string;
   title: string;
   minWords: number;
+  recommendedMinutes?: number;
+  imageUrl?: string;
   prompt: string;
   tips?: string;
 }
@@ -111,6 +118,12 @@ export interface ExamSpeakingTask {
   title: string;
   prepSeconds: number;
   speakSeconds: number;
+  imageUrl?: string;
+  referenceText?: string;
+  mindmap?: {
+    center: string;
+    nodes: string[];
+  };
   prompt: string;
   bullets?: string[];
 }

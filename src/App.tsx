@@ -445,6 +445,20 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      {activeExam ? (
+        <MockTestRunner
+          exam={activeExam.exam}
+          skills={activeExam.skills}
+          accent={settings.voiceAccent}
+          geminiApiKey={settings.geminiApiKey}
+          geminiModel={settings.geminiModel}
+          onSaveAttempt={(att) => {
+            const next = saveExamAttempt(att);
+            setExamAttempts(next);
+          }}
+          onExit={() => setActiveExam(null)}
+        />
+      ) : (
       <div className="mx-auto flex min-h-screen max-w-6xl">
         <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200/80 bg-white px-4 py-6 md:flex dark:border-slate-800/80 dark:bg-slate-900/50">
           <div className="flex items-center gap-2.5 px-2">
@@ -539,19 +553,6 @@ export function App() {
                 onGenerateMnemonic={handleGenerateMnemonic}
                 onExit={() => setActiveReview(null)}
               />
-            ) : activeExam ? (
-              <MockTestRunner
-                exam={activeExam.exam}
-                skills={activeExam.skills}
-                accent={settings.voiceAccent}
-                geminiApiKey={settings.geminiApiKey}
-                geminiModel={settings.geminiModel}
-                onSaveAttempt={(att) => {
-                  const next = saveExamAttempt(att);
-                  setExamAttempts(next);
-                }}
-                onExit={() => setActiveExam(null)}
-              />
             ) : (
               <>
                 {tab === 'dashboard' && (
@@ -635,6 +636,7 @@ export function App() {
           </main>
         </div>
       </div>
+      )}
 
       {!activeReview && !activeExam && (
         <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t-2 border-slate-200/80 bg-white/95 backdrop-blur-md md:hidden dark:border-slate-800/80 dark:bg-slate-900/95">
