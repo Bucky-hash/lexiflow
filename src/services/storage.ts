@@ -5,6 +5,7 @@ const DB_NAME = 'lexiflow_db';
 const DB_VERSION = 1;
 const STORE_VOCAB = 'vocab';
 const SETTINGS_KEY = 'lexiflow_settings_v1';
+const LIGHT_DEFAULT_MIGRATED_KEY = 'lexiflow_theme_light_default_v1';
 const STATS_KEY = 'lexiflow_stats_v1';
 const SEEDED_KEY = 'lexiflow_seeded_v1';
 const VSTEP_508_KEY = 'lexiflow_vstep508_lv1_applied';
@@ -14,7 +15,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   geminiApiKey: '',
   geminiModel: 'gemini-2.5-flash',
   voiceAccent: 'en-US',
-  theme: 'system',
+  theme: 'light',
   sessionSize: 50,
   firebaseConfigJson: '',
   vstepTargetBand: 'B2',
@@ -126,7 +127,15 @@ export function loadSettings(): AppSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const merged: AppSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (localStorage.getItem(LIGHT_DEFAULT_MIGRATED_KEY) !== '1') {
+      if (merged.theme === 'system') {
+        merged.theme = 'light';
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+      }
+      localStorage.setItem(LIGHT_DEFAULT_MIGRATED_KEY, '1');
+    }
+    return merged;
   } catch {
     return DEFAULT_SETTINGS;
   }
