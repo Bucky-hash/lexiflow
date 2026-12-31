@@ -664,7 +664,7 @@ export function App() {
           >
             <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between'} px-1`}>
               <div className="flex items-center gap-2.5 overflow-hidden">
-                <img src="/icons/icon-192.png" alt="LexiFlow" className="h-8 w-8 shrink-0 rounded-xl" />
+                <img src="/icons/icon-192.png?v=2" alt="LexiFlow" className="h-8 w-8 shrink-0 rounded-xl" />
                 {!sidebarCollapsed && (
                   <div className="truncate">
                     <div className="text-base font-extrabold tracking-tight text-[#58CC02]">LexiFlow</div>
@@ -761,7 +761,7 @@ export function App() {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className="sticky top-0 z-30 flex items-center justify-between border-b-2 border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md md:hidden dark:border-slate-800/80 dark:bg-slate-900/90">
               <div className="flex items-center gap-2">
-                <img src="/icons/icon-192.png" alt="LexiFlow" className="h-7 w-7 rounded-lg" />
+                <img src="/icons/icon-192.png?v=2" alt="LexiFlow" className="h-7 w-7 rounded-lg" />
                 <span className="text-base font-extrabold tracking-tight text-[#58CC02]">
                   LexiFlow
                 </span>
