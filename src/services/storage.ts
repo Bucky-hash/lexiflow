@@ -17,6 +17,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   sessionSize: 50,
   firebaseConfigJson: '',
+  vstepTargetBand: 'B2',
+  examDate: '',
+  dailyGoalWords: 50,
 };
 
 export const DEFAULT_STATS: UserStats = {

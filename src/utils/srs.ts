@@ -1,4 +1,4 @@
-import { VocabLevel, VocabWord } from '../types';
+import { SrsRating, VocabLevel, VocabWord } from '../types';
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -41,11 +41,35 @@ export function applyReviewResult(
   isCorrect: boolean,
   now = Date.now()
 ): VocabWord {
-  const nextLevel: VocabLevel = isCorrect
-    ? (Math.min(5, word.level + 1) as VocabLevel)
-    : 1;
+  return applyReviewRating(word, isCorrect ? 'good' : 'again', now);
+}
 
-  const interval = LEVEL_INTERVALS_MS[nextLevel];
+export function applyReviewRating(
+  word: VocabWord,
+  rating: SrsRating,
+  now = Date.now()
+): VocabWord {
+  let nextLevel: VocabLevel = word.level;
+  let interval = LEVEL_INTERVALS_MS[word.level];
+  let isCorrect = true;
+
+  if (rating === 'again') {
+    nextLevel = 1;
+    interval = LEVEL_INTERVALS_MS[1];
+    isCorrect = false;
+  } else if (rating === 'hard') {
+    nextLevel = (Math.max(1, word.level >= 3 ? word.level - 1 : word.level) as VocabLevel);
+    interval = 6 * HOUR;
+    isCorrect = true;
+  } else if (rating === 'good') {
+    nextLevel = (Math.min(5, word.level + 1) as VocabLevel);
+    interval = LEVEL_INTERVALS_MS[nextLevel];
+    isCorrect = true;
+  } else if (rating === 'easy') {
+    nextLevel = (Math.min(5, word.level + 2) as VocabLevel);
+    interval = nextLevel === 5 ? 28 * DAY : LEVEL_INTERVALS_MS[nextLevel];
+    isCorrect = true;
+  }
 
   return {
     ...word,
@@ -55,6 +79,27 @@ export function applyReviewResult(
     correctCount: word.correctCount + (isCorrect ? 1 : 0),
     wrongCount: word.wrongCount + (isCorrect ? 0 : 1),
   };
+}
+
+export function roundVstepScore(avg: number): number {
+  return Math.round(avg * 2) / 2;
+}
+
+export function getVstepBandLabel(score: number): {
+  band: string;
+  title: string;
+  color: string;
+} {
+  if (score >= 8.5) {
+    return { band: 'C1', title: 'Bậc 5 (C1)', color: 'bg-emerald-600 text-white' };
+  }
+  if (score >= 6.0) {
+    return { band: 'B2', title: 'Bậc 4 (B2)', color: 'bg-blue-600 text-white' };
+  }
+  if (score >= 4.0) {
+    return { band: 'B1', title: 'Bậc 3 (B1)', color: 'bg-amber-500 text-white' };
+  }
+  return { band: '<B1', title: 'Chưa đạt B1', color: 'bg-rose-600 text-white' };
 }
 
 export function spreadInitialReviewTime(

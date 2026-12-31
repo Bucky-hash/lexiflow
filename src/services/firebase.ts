@@ -22,7 +22,7 @@ import {
   writeBatch,
   Firestore,
 } from 'firebase/firestore';
-import { FirebaseConfig, UserStats, VocabWord } from '../types';
+import { CloudExamBundle, FirebaseConfig, UserStats, VocabWord } from '../types';
 
 let appInstance: FirebaseApp | null = null;
 let authInstance: Auth | null = null;
@@ -165,4 +165,28 @@ export async function saveCloudStats(uid: string, stats: UserStats): Promise<voi
   if (!dbInstance) return;
   const ref = doc(dbInstance, 'users', uid, 'meta', 'stats');
   await setDoc(ref, stats, { merge: true });
+}
+
+function stripUndefinedDeep<T>(obj: T): T {
+  return JSON.parse(JSON.stringify(obj)) as T;
+}
+
+export async function fetchCloudExamBundle(uid: string): Promise<CloudExamBundle | null> {
+  if (!dbInstance) return null;
+  const ref = doc(dbInstance, 'users', uid, 'meta', 'examData');
+  const snap = await getDoc(ref);
+  return snap.exists() ? (snap.data() as CloudExamBundle) : null;
+}
+
+export async function saveCloudExamBundle(uid: string, bundle: CloudExamBundle): Promise<void> {
+  if (!dbInstance) return;
+  const ref = doc(dbInstance, 'users', uid, 'meta', 'examData');
+  // Keep payload safe within Firestore 1MB doc limit by trimming oldest full attempts if huge
+  const trimmed: CloudExamBundle = {
+    attempts: bundle.attempts.slice(0, 30),
+    customExams: bundle.customExams.slice(0, 15),
+    wrongQuestions: bundle.wrongQuestions.slice(0, 150),
+    updatedAt: bundle.updatedAt,
+  };
+  await setDoc(ref, stripUndefinedDeep(trimmed), { merge: true });
 }

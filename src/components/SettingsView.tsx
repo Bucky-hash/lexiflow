@@ -10,9 +10,10 @@ import {
   LogOut,
   RefreshCw,
   Check,
+  Target,
 } from 'lucide-react';
 import { User } from 'firebase/auth';
-import { AppSettings, ThemeMode, VoiceAccent } from '../types';
+import { AppSettings, ThemeMode, VoiceAccent, VstepBandTarget } from '../types';
 import { speakText } from '../utils/speech';
 
 interface SettingsViewProps {
@@ -49,13 +50,86 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const updateField = <K extends keyof AppSettings>(key: K, value: AppSettings[K]) => {
     const next = { ...localSettings, [key]: value };
     setLocalSettings(next);
-    if (key === 'theme' || key === 'voiceAccent' || key === 'sessionSize') {
+    if (
+      key === 'theme' ||
+      key === 'voiceAccent' ||
+      key === 'sessionSize' ||
+      key === 'vstepTargetBand' ||
+      key === 'dailyGoalWords'
+    ) {
       onSaveSettings(next);
     }
   };
 
   return (
     <form onSubmit={handleSave} className="mx-auto max-w-2xl space-y-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2.5">
+          <Target className="h-5 w-5 text-amber-500" />
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              Mục tiêu & Lộ trình thi VSTEP
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Đếm ngược ngày thi, mục tiêu band và KPI từ vựng mỗi ngày
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-400">
+              Mục tiêu chứng chỉ
+            </label>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(['B1', 'B2', 'C1'] as VstepBandTarget[]).map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => updateField('vstepTargetBand', b)}
+                  className={`rounded-xl border-2 py-2 text-xs font-extrabold transition ${
+                    localSettings.vstepTargetBand === b
+                      ? 'border-[#58CC02] bg-[#58CC02]/15 text-[#46A302] dark:text-[#89e219]'
+                      : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-400">
+              Ngày dự kiến thi
+            </label>
+            <input
+              type="date"
+              value={localSettings.examDate || ''}
+              onChange={(e) => updateField('examDate', e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-400">
+              KPI từ vựng / ngày
+            </label>
+            <select
+              value={localSettings.dailyGoalWords || 50}
+              onChange={(e) => updateField('dailyGoalWords', Number(e.target.value))}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+            >
+              <option value={30}>30 lượt / ngày (Nhẹ nhàng)</option>
+              <option value={50}>50 lượt / ngày (Tiêu chuẩn)</option>
+              <option value={100}>100 lượt / ngày (Tăng tốc)</option>
+              <option value={150}>150 lượt / ngày (Cấp tốc)</option>
+              <option value={200}>200 lượt / ngày (Nước rút)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5">
           <KeyRound className="h-5 w-5 text-indigo-500" />

@@ -11,8 +11,10 @@ import {
   Loader2,
   X,
   RotateCcw,
+  Play,
+  Tag,
 } from 'lucide-react';
-import { VocabLevel, VocabStatus, VocabWord, VoiceAccent } from '../types';
+import { VSTEP_TOPICS, VocabLevel, VocabStatus, VocabWord, VoiceAccent } from '../types';
 import { formatRelativeTime, isDue, isLeech } from '../utils/srs';
 import { speakText } from '../utils/speech';
 
@@ -28,6 +30,7 @@ interface NotebookProps {
   onDeleteWord: (id: string) => Promise<void>;
   onEnrichWords: (targetWords: VocabWord[]) => Promise<void>;
   onGenerateMnemonic: (word: VocabWord) => Promise<void>;
+  onStudySubset: (subset: VocabWord[]) => void;
   enrichingProgress: { done: number; total: number } | null;
 }
 
@@ -43,10 +46,12 @@ export const Notebook: React.FC<NotebookProps> = ({
   onDeleteWord,
   onEnrichWords,
   onGenerateMnemonic,
+  onStudySubset,
   enrichingProgress,
 }) => {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<NotebookFilter>(initialFilter);
+  const [topicFilter, setTopicFilter] = useState<string>('all');
   const [page, setPage] = useState(1);
   const [editingWord, setEditingWord] = useState<VocabWord | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -58,6 +63,9 @@ export const Notebook: React.FC<NotebookProps> = ({
     pos: 'noun',
     meaning: '',
     level: 1 as VocabLevel,
+    topic: 'General',
+    synonyms: '',
+    collocations: '',
     exampleEn: '',
     exampleVi: '',
     fillBlankSentence: '',
@@ -77,8 +85,14 @@ export const Notebook: React.FC<NotebookProps> = ({
         const hit =
           w.word.toLowerCase().includes(q) ||
           w.meaning.toLowerCase().includes(q) ||
-          w.ipa.toLowerCase().includes(q);
+          w.ipa.toLowerCase().includes(q) ||
+          (w.topic || '').toLowerCase().includes(q) ||
+          (w.synonyms || []).some((s) => s.toLowerCase().includes(q)) ||
+          (w.collocations || []).some((c) => c.toLowerCase().includes(q));
         if (!hit) return false;
+      }
+      if (topicFilter !== 'all' && (w.topic || 'General') !== topicFilter) {
+        return false;
       }
       if (filter === 'all') return true;
       if (filter === 'due') return isDue(w, now);
@@ -87,7 +101,7 @@ export const Notebook: React.FC<NotebookProps> = ({
       if (filter === 'mastered') return w.status === 'mastered' || w.status === 'ignored';
       return w.status === 'active' && w.level === filter;
     });
-  }, [words, search, filter]);
+  }, [words, search, filter, topicFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredWords.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -106,6 +120,9 @@ export const Notebook: React.FC<NotebookProps> = ({
       pos: 'noun',
       meaning: '',
       level: 1,
+      topic: topicFilter !== 'all' ? topicFilter : 'General',
+      synonyms: '',
+      collocations: '',
       exampleEn: '',
       exampleVi: '',
       fillBlankSentence: '',
@@ -122,6 +139,9 @@ export const Notebook: React.FC<NotebookProps> = ({
       pos: w.pos || '',
       meaning: w.meaning,
       level: w.level,
+      topic: w.topic || 'General',
+      synonyms: (w.synonyms || []).join(', '),
+      collocations: (w.collocations || []).join(', '),
       exampleEn: w.exampleEn || '',
       exampleVi: w.exampleVi || '',
       fillBlankSentence: w.fillBlankSentence || '',
@@ -130,37 +150,43 @@ export const Notebook: React.FC<NotebookProps> = ({
     setIsAddOpen(true);
   };
 
+  const parseCsvList = (raw: string): string[] | undefined => {
+    const arr = raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return arr.length > 0 ? arr : undefined;
+  };
+
   const handleSaveForm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.word.trim()) return;
 
+    const common = {
+      word: formState.word.trim(),
+      ipa: formState.ipa.trim(),
+      pos: formState.pos.trim(),
+      meaning: formState.meaning.trim(),
+      level: formState.level,
+      topic: formState.topic || 'General',
+      synonyms: parseCsvList(formState.synonyms),
+      collocations: parseCsvList(formState.collocations),
+      exampleEn: formState.exampleEn.trim() || undefined,
+      exampleVi: formState.exampleVi.trim() || undefined,
+      fillBlankSentence: formState.fillBlankSentence.trim() || undefined,
+      fillBlankHint: formState.fillBlankHint.trim() || undefined,
+      aiEnriched: Boolean(formState.exampleEn.trim() && formState.fillBlankSentence.trim()),
+    };
+
     if (editingWord) {
       await onUpdateWord({
         ...editingWord,
-        word: formState.word.trim(),
-        ipa: formState.ipa.trim(),
-        pos: formState.pos.trim(),
-        meaning: formState.meaning.trim(),
-        level: formState.level,
-        exampleEn: formState.exampleEn.trim() || undefined,
-        exampleVi: formState.exampleVi.trim() || undefined,
-        fillBlankSentence: formState.fillBlankSentence.trim() || undefined,
-        fillBlankHint: formState.fillBlankHint.trim() || undefined,
-        aiEnriched: Boolean(formState.exampleEn.trim() && formState.fillBlankSentence.trim()),
+        ...common,
       });
     } else {
       await onAddWord({
-        word: formState.word.trim(),
-        ipa: formState.ipa.trim(),
-        pos: formState.pos.trim(),
-        meaning: formState.meaning.trim(),
-        level: formState.level,
+        ...common,
         status: 'active',
-        exampleEn: formState.exampleEn.trim() || undefined,
-        exampleVi: formState.exampleVi.trim() || undefined,
-        fillBlankSentence: formState.fillBlankSentence.trim() || undefined,
-        fillBlankHint: formState.fillBlankHint.trim() || undefined,
-        aiEnriched: Boolean(formState.exampleEn.trim() && formState.fillBlankSentence.trim()),
       });
     }
     setIsAddOpen(false);
@@ -209,19 +235,31 @@ export const Notebook: React.FC<NotebookProps> = ({
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt, IPA..."
+            placeholder="Tìm từ, nghĩa, IPA, paraphrase, collocation..."
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {filteredWords.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onStudySubset(filteredWords.slice(0, 50))}
+              className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-[#58CC02] bg-[#58CC02]/10 px-3.5 py-2 text-xs font-extrabold text-[#46A302] transition hover:bg-[#58CC02]/20 dark:text-[#89e219]"
+              title="Ôn tập ngay danh sách đang lọc"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Ôn nhóm này ({Math.min(50, filteredWords.length)})
+            </button>
+          )}
+
           {unenrichedInFilter.length > 0 && (
             <button
               type="button"
               disabled={!hasApiKey || Boolean(enrichingProgress)}
               onClick={() => onEnrichWords(unenrichedInFilter)}
               className="inline-flex items-center gap-1.5 rounded-2xl border-b-4 border-[#1899D6] bg-[#1CB0F6] px-4 py-2.5 text-xs font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0 disabled:opacity-50"
-              title={hasApiKey ? 'Sinh ví dụ & bài tập bằng Gemini' : 'Cần nhập Gemini API Key trong Cài đặt'}
+              title={hasApiKey ? 'Sinh ví dụ, Paraphrase, Collocations & Chủ đề bằng Gemini' : 'Cần nhập Gemini API Key trong Cài đặt'}
             >
               {enrichingProgress ? (
                 <>
@@ -248,6 +286,7 @@ export const Notebook: React.FC<NotebookProps> = ({
         </div>
       </div>
 
+      {/* Level/Status filter chips */}
       <div className="flex gap-1.5 overflow-x-auto pb-1">
         {filterChips.map((chip) => (
           <button
@@ -268,6 +307,45 @@ export const Notebook: React.FC<NotebookProps> = ({
         ))}
       </div>
 
+      {/* VSTEP Topic Filter Strip */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-slate-400">
+          <Tag className="h-3.5 w-3.5" />
+          Chủ đề VSTEP:
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            setTopicFilter('all');
+            setPage(1);
+          }}
+          className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+            topicFilter === 'all'
+              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+          }`}
+        >
+          Tất cả
+        </button>
+        {VSTEP_TOPICS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => {
+              setTopicFilter(t);
+              setPage(1);
+            }}
+            className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+              topicFilter === t
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+            }`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
       <div className="text-xs text-slate-500 dark:text-slate-400">
         Hiển thị {visibleWords.length} / {filteredWords.length} từ
       </div>
@@ -282,7 +360,7 @@ export const Notebook: React.FC<NotebookProps> = ({
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {w.emoji && <span className="text-lg">{w.emoji}</span>}
                     <h4 className="text-base font-bold text-slate-900 dark:text-white">
                       {w.word}
@@ -290,6 +368,11 @@ export const Notebook: React.FC<NotebookProps> = ({
                     {w.pos && (
                       <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         {w.pos}
+                      </span>
+                    )}
+                    {w.topic && (
+                      <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                        {w.topic}
                       </span>
                     )}
                     {leech && (
@@ -337,6 +420,34 @@ export const Notebook: React.FC<NotebookProps> = ({
                 )}
 
                 <p className="mt-2 text-sm text-slate-800 dark:text-slate-200">{w.meaning}</p>
+
+                {w.synonyms && w.synonyms.length > 0 && (
+                  <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
+                    <span className="font-bold text-slate-400">Paraphrase:</span>
+                    {w.synonyms.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {w.collocations && w.collocations.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]">
+                    <span className="font-bold text-slate-400">Collocations:</span>
+                    {w.collocations.map((c) => (
+                      <span
+                        key={c}
+                        className="rounded-md bg-emerald-50 px-1.5 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 {w.exampleEn && (
                   <div className="mt-2.5 rounded-xl bg-slate-50 p-2.5 text-xs dark:bg-slate-800/60">
@@ -498,7 +609,7 @@ export const Notebook: React.FC<NotebookProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
                     Từ loại
@@ -506,9 +617,25 @@ export const Notebook: React.FC<NotebookProps> = ({
                   <input
                     value={formState.pos}
                     onChange={(e) => setFormState({ ...formState, pos: e.target.value })}
-                    placeholder="noun, verb, adj..."
+                    placeholder="noun, verb..."
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
                   />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                    Chủ đề VSTEP
+                  </label>
+                  <select
+                    value={formState.topic}
+                    onChange={(e) => setFormState({ ...formState, topic: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+                  >
+                    {VSTEP_TOPICS.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -519,7 +646,7 @@ export const Notebook: React.FC<NotebookProps> = ({
                     onChange={(e) =>
                       setFormState({ ...formState, level: Number(e.target.value) as VocabLevel })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
                   >
                     {[1, 2, 3, 4, 5].map((lv) => (
                       <option key={lv} value={lv}>
@@ -539,6 +666,31 @@ export const Notebook: React.FC<NotebookProps> = ({
                   onChange={(e) => setFormState({ ...formState, meaning: e.target.value })}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                    Từ đồng nghĩa / Paraphrase (cách nhau bằng dấu phẩy)
+                  </label>
+                  <input
+                    value={formState.synonyms}
+                    onChange={(e) => setFormState({ ...formState, synonyms: e.target.value })}
+                    placeholder="crucial, essential, vital"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+                    Collocations (cách nhau bằng dấu phẩy)
+                  </label>
+                  <input
+                    value={formState.collocations}
+                    onChange={(e) => setFormState({ ...formState, collocations: e.target.value })}
+                    placeholder="play a vital role, take measures"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+                  />
+                </div>
               </div>
 
               <div>

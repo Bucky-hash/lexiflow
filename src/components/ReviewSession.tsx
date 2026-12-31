@@ -10,8 +10,10 @@ import {
   Loader2,
   RotateCw,
   Lightbulb,
+  Zap,
+  Flame,
 } from 'lucide-react';
-import { ReviewMode, VocabWord, VoiceAccent } from '../types';
+import { ReviewMode, SrsRating, VocabWord, VoiceAccent } from '../types';
 import { isLeech, LEVEL_INTERVAL_LABELS } from '../utils/srs';
 import { speakText } from '../utils/speech';
 import { AnswerMatch, evaluateTypedAnswer } from '../utils/typo';
@@ -22,7 +24,7 @@ interface ReviewSessionProps {
   mode: ReviewMode;
   accent: VoiceAccent;
   hasApiKey: boolean;
-  onAnswerWord: (word: VocabWord, isCorrect: boolean) => Promise<VocabWord>;
+  onAnswerWord: (word: VocabWord, rating: SrsRating) => Promise<VocabWord>;
   onEnrichWords: (words: VocabWord[]) => Promise<void>;
   onGenerateMnemonic: (word: VocabWord) => Promise<void>;
   onExit: () => void;
@@ -31,6 +33,7 @@ interface ReviewSessionProps {
 type ActiveExercise = 'quiz' | 'listen-quiz' | 'typing' | 'flashcard';
 
 function pickExerciseForWord(word: VocabWord, mode: ReviewMode, idx: number): ActiveExercise {
+  if (mode === 'sprint') return 'quiz';
   if (mode === 'quiz') return 'quiz';
   if (mode === 'listen-quiz') return 'listen-quiz';
   if (mode === 'typing') return 'typing';
@@ -89,6 +92,8 @@ function buildBlankSentence(word: VocabWord): string | null {
   return null;
 }
 
+const SPRINT_SECONDS = 180;
+
 export const ReviewSession: React.FC<ReviewSessionProps> = ({
   initialWords,
   allWords,
@@ -100,6 +105,7 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
   onGenerateMnemonic,
   onExit,
 }) => {
+  const isSprint = mode === 'sprint';
   const [queue, setQueue] = useState<VocabWord[]>(initialWords);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -111,12 +117,24 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
     correct: 0,
     wrong: 0,
   });
+  const [sprintSecLeft, setSprintSecLeft] = useState<number>(SPRINT_SECONDS);
+  const [combo, setCombo] = useState(0);
+  const [bestCombo, setBestCombo] = useState(0);
   const [enriching, setEnriching] = useState(false);
   const [loadingMnemonic, setLoadingMnemonic] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const currentWord = queue[index];
-  const isFinished = index >= queue.length;
+  const isFinished = index >= queue.length || (isSprint && sprintSecLeft <= 0);
+
+  // Sprint countdown
+  useEffect(() => {
+    if (!isSprint || isFinished) return;
+    const id = window.setInterval(() => {
+      setSprintSecLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [isSprint, isFinished]);
 
   const exercise: ActiveExercise = useMemo(() => {
     if (!currentWord) return 'quiz';
@@ -152,14 +170,24 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
   }, [index, currentWord?.id, exercise, accent]);
 
   const recordOutcome = useCallback(
-    async (isCorrect: boolean) => {
+    async (rating: SrsRating) => {
       if (!currentWord) return;
-      const updated = await onAnswerWord(currentWord, isCorrect);
+      const isCorrect = rating !== 'again';
+      const updated = await onAnswerWord(currentWord, rating);
       setQueue((prev) => prev.map((w) => (w.id === updated.id ? updated : w)));
       setResults((r) => ({
         correct: r.correct + (isCorrect ? 1 : 0),
         wrong: r.wrong + (isCorrect ? 0 : 1),
       }));
+      if (isCorrect) {
+        setCombo((c) => {
+          const next = c + 1;
+          setBestCombo((b) => Math.max(b, next));
+          return next;
+        });
+      } else {
+        setCombo(0);
+      }
     },
     [currentWord, onAnswerWord]
   );
@@ -167,6 +195,21 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
   const goNext = useCallback(() => {
     setIndex((i) => i + 1);
   }, []);
+
+  const handleSprintPick = useCallback(
+    async (optId: string) => {
+      if (!currentWord || checkState !== 'idle') return;
+      setSelectedOptionId(optId);
+      const isCorrect = optId === currentWord.id;
+      setCheckState(isCorrect ? 'correct' : 'wrong');
+      if (isCorrect) speakText(currentWord.word, accent, 1.1);
+      await recordOutcome(isCorrect ? 'good' : 'again');
+      setTimeout(() => {
+        setIndex((i) => i + 1);
+      }, isCorrect ? 380 : 950);
+    },
+    [currentWord, checkState, accent, recordOutcome]
+  );
 
   const handleCheck = useCallback(async () => {
     if (!currentWord || checkState !== 'idle') return;
@@ -176,7 +219,7 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
       const isCorrect = selectedOptionId === currentWord.id;
       setCheckState(isCorrect ? 'correct' : 'wrong');
       speakText(currentWord.word, accent, isCorrect ? 1.0 : 0.85);
-      await recordOutcome(isCorrect);
+      await recordOutcome(isCorrect ? 'good' : 'again');
       return;
     }
 
@@ -185,13 +228,13 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
       if (outcome === 'exact') {
         setCheckState('correct');
         speakText(currentWord.word, accent, 1.0);
-        await recordOutcome(true);
+        await recordOutcome('good');
       } else if (outcome === 'typo') {
         setCheckState('typo');
       } else {
         setCheckState('wrong');
         speakText(currentWord.word, accent, 0.85);
-        await recordOutcome(false);
+        await recordOutcome('again');
       }
     }
   }, [currentWord, checkState, exercise, selectedOptionId, typed, accent, recordOutcome]);
@@ -200,13 +243,16 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
     if (!currentWord || checkState !== 'idle') return;
     setCheckState('wrong');
     speakText(currentWord.word, accent, 0.9);
-    await recordOutcome(false);
+    await recordOutcome('again');
   };
 
-  const handleFlashcardRate = async (isCorrect: boolean) => {
-    await recordOutcome(isCorrect);
-    goNext();
-  };
+  const handleFlashcardRate = useCallback(
+    async (rating: SrsRating) => {
+      await recordOutcome(rating);
+      goNext();
+    },
+    [recordOutcome, goNext]
+  );
 
   const handleTypoRetry = () => {
     setCheckState('idle');
@@ -217,13 +263,13 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
   const handleTypoAccept = async () => {
     if (!currentWord) return;
     speakText(currentWord.word, accent, 1.0);
-    await recordOutcome(true);
+    await recordOutcome('good');
     goNext();
   };
 
   const handleTypoMarkWrong = async () => {
     if (!currentWord) return;
-    await recordOutcome(false);
+    await recordOutcome('again');
     goNext();
   };
 
@@ -245,14 +291,41 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
       const target = e.target as HTMLElement | null;
       const isInputFocused = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
 
+      if (exercise === 'flashcard' && flipped && !isInputFocused) {
+        if (e.key === '1') {
+          e.preventDefault();
+          handleFlashcardRate('again');
+          return;
+        }
+        if (e.key === '2') {
+          e.preventDefault();
+          handleFlashcardRate('hard');
+          return;
+        }
+        if (e.key === '3') {
+          e.preventDefault();
+          handleFlashcardRate('good');
+          return;
+        }
+        if (e.key === '4') {
+          e.preventDefault();
+          handleFlashcardRate('easy');
+          return;
+        }
+      }
+
       if ((exercise === 'quiz' || exercise === 'listen-quiz') && checkState === 'idle') {
         const num = Number(e.key);
         if (num >= 1 && num <= options.length) {
           e.preventDefault();
           const chosen = options[num - 1];
-          setSelectedOptionId(chosen.id);
-          if (exercise === 'listen-quiz') {
-            speakText(chosen.word, accent, 1.0);
+          if (isSprint) {
+            handleSprintPick(chosen.id);
+          } else {
+            setSelectedOptionId(chosen.id);
+            if (exercise === 'listen-quiz') {
+              speakText(chosen.word, accent, 1.0);
+            }
           }
         }
       }
@@ -268,8 +341,8 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
       if (e.code === 'Enter') {
         if (exercise === 'flashcard' && flipped) {
           e.preventDefault();
-          handleFlashcardRate(true);
-        } else if (exercise !== 'flashcard') {
+          handleFlashcardRate('good');
+        } else if (exercise !== 'flashcard' && !isSprint) {
           if (checkState === 'idle') {
             e.preventDefault();
             handleCheck();
@@ -291,23 +364,30 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
     checkState,
     options,
     accent,
+    isSprint,
     handleCheck,
+    handleSprintPick,
+    handleFlashcardRate,
     goNext,
   ]);
 
   if (isFinished) {
     const total = results.correct + results.wrong;
     const accuracy = total > 0 ? Math.round((results.correct / total) * 100) : 100;
+    const elapsedMin = Math.max(0.2, (SPRINT_SECONDS - sprintSecLeft) / 60);
+    const wpm = Math.round(total / elapsedMin);
     return (
       <div className="mx-auto max-w-lg rounded-3xl border-2 border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#58CC02]/15 text-4xl">
-          🏆
+          {isSprint ? '⚡' : '🏆'}
         </div>
         <h2 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">
-          Hoàn thành phiên học!
+          {isSprint ? 'Hoàn thành Sprint tốc độ!' : 'Hoàn thành phiên học!'}
         </h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Lịch lặp lại ngắt quãng đã được lưu tự động.
+          {isSprint
+            ? `Tốc độ đạt ${wpm} từ/phút • Chuỗi combo cao nhất: ${bestCombo} 🔥`
+            : 'Lịch lặp lại ngắt quãng đã được lưu tự động.'}
         </p>
 
         <div className="mt-6 grid grid-cols-3 gap-3">
@@ -342,11 +422,13 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
     );
   }
 
-  const progressPct = Math.max(4, Math.round(((index + 1) / queue.length) * 100));
+  const progressPct = isSprint
+    ? Math.round((sprintSecLeft / SPRINT_SECONDS) * 100)
+    : Math.max(4, Math.round(((index + 1) / queue.length) * 100));
   const leech = isLeech(currentWord);
   const blankSentence = buildBlankSentence(currentWord);
   const canCheck =
-    (exercise === 'quiz' || exercise === 'listen-quiz')
+    exercise === 'quiz' || exercise === 'listen-quiz'
       ? Boolean(selectedOptionId)
       : exercise === 'typing'
         ? typed.trim().length > 0
@@ -370,22 +452,45 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
           <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div
               style={{ width: `${progressPct}%` }}
-              className="relative h-full rounded-full bg-[#58CC02] transition-all duration-300"
+              className={`relative h-full rounded-full transition-all duration-300 ${
+                isSprint && sprintSecLeft <= 30 ? 'bg-rose-500' : 'bg-[#58CC02]'
+              }`}
             >
               <div className="mx-2 mt-1 h-1 rounded-full bg-white/30" />
             </div>
           </div>
 
-          <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
-            {index + 1}/{queue.length}
-          </span>
+          {isSprint ? (
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-xl bg-amber-100 px-2.5 py-1 font-mono text-xs font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                <Zap className="h-3.5 w-3.5" />
+                {String(Math.floor(sprintSecLeft / 60)).padStart(2, '0')}:
+                {String(sprintSecLeft % 60).padStart(2, '0')}
+              </span>
+              {combo >= 2 && (
+                <span className="inline-flex items-center gap-0.5 rounded-xl bg-[#FF9600] px-2 py-1 text-xs font-black text-white">
+                  <Flame className="h-3.5 w-3.5 fill-current" />
+                  x{combo}
+                </span>
+              )}
+            </div>
+          ) : (
+            <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+              {index + 1}/{queue.length}
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-slate-200/80 px-3 py-1 text-[11px] font-extrabold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               Cấp {currentWord.level}
             </span>
+            {currentWord.topic && (
+              <span className="rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                {currentWord.topic}
+              </span>
+            )}
             {leech && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9600]/15 px-3 py-1 text-[11px] font-extrabold text-[#CC7800] dark:text-[#FFA826]">
                 <AlertTriangle className="h-3.5 w-3.5" />
@@ -407,7 +512,7 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
                 ) : (
                   <Sparkles className="h-3 w-3" />
                 )}
-                Sinh câu ví dụ AI
+                Sinh AI (Paraphrase & Ví dụ)
               </button>
             )}
             {exercise !== 'listen-quiz' && (
@@ -438,11 +543,13 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
         {exercise === 'quiz' && (
           <div className="space-y-6">
             <h2 className="text-center text-lg font-extrabold text-slate-800 sm:text-xl dark:text-slate-100">
-              Chọn từ thích hợp điền vào chỗ trống
+              {isSprint
+                ? '⚡ Chọn đáp án siêu tốc (bấm phím 1–4)'
+                : 'Chọn từ thích hợp điền vào chỗ trống'}
             </h2>
 
             <div className="rounded-3xl border-2 border-[#58CC02] bg-white px-6 py-7 text-center shadow-xs dark:bg-slate-900">
-              {blankSentence ? (
+              {!isSprint && blankSentence ? (
                 <>
                   <p className="text-lg leading-relaxed font-bold text-slate-900 sm:text-xl dark:text-white">
                     {blankSentence}
@@ -490,7 +597,9 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
                     key={opt.id}
                     type="button"
                     disabled={checkState !== 'idle'}
-                    onClick={() => setSelectedOptionId(opt.id)}
+                    onClick={() =>
+                      isSprint ? handleSprintPick(opt.id) : setSelectedOptionId(opt.id)
+                    }
                     className={`relative flex w-full items-center justify-center rounded-2xl border-2 border-b-4 px-5 py-4 text-base font-bold transition active:translate-y-[2px] active:border-b-2 ${style}`}
                   >
                     <span className="absolute left-4 flex h-8 w-8 items-center justify-center rounded-full border-2 border-current/30 text-xs font-extrabold opacity-75">
@@ -720,6 +829,34 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
                   {currentWord.meaning}
                 </div>
 
+                {currentWord.synonyms && currentWord.synonyms.length > 0 && (
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs">
+                    <span className="font-bold text-slate-400">Paraphrase:</span>
+                    {currentWord.synonyms.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-lg bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {currentWord.collocations && currentWord.collocations.length > 0 && (
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs">
+                    <span className="font-bold text-slate-400">Collocations:</span>
+                    {currentWord.collocations.map((c) => (
+                      <span
+                        key={c}
+                        className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {currentWord.exampleEn && (
                   <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                     <div className="text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -733,20 +870,39 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3 pt-2">
+                {/* 4-Level SRS Rating */}
+                <div className="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-4">
                   <button
                     type="button"
-                    onClick={() => handleFlashcardRate(false)}
-                    className="rounded-2xl border-b-4 border-[#EA2B2B] bg-[#FF4B4B] py-3.5 text-sm font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[3px] active:border-b-0"
+                    onClick={() => handleFlashcardRate('again')}
+                    className="rounded-2xl border-b-4 border-[#EA2B2B] bg-[#FF4B4B] py-3 text-xs font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0"
                   >
-                    Chưa nhớ
+                    <div>1. Quên</div>
+                    <div className="mt-0.5 text-[10px] opacity-85">Cấp 1 (10p)</div>
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleFlashcardRate(true)}
-                    className="rounded-2xl border-b-4 border-[#46A302] bg-[#58CC02] py-3.5 text-sm font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[3px] active:border-b-0"
+                    onClick={() => handleFlashcardRate('hard')}
+                    className="rounded-2xl border-b-4 border-[#CC7800] bg-[#FF9600] py-3 text-xs font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0"
                   >
-                    Đã nhớ
+                    <div>2. Khó</div>
+                    <div className="mt-0.5 text-[10px] opacity-85">Ôn sau 6h</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleFlashcardRate('good')}
+                    className="rounded-2xl border-b-4 border-[#46A302] bg-[#58CC02] py-3 text-xs font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0"
+                  >
+                    <div>3. Nhớ</div>
+                    <div className="mt-0.5 text-[10px] opacity-85">+1 cấp</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleFlashcardRate('easy')}
+                    className="rounded-2xl border-b-4 border-[#1899D6] bg-[#1CB0F6] py-3 text-xs font-extrabold text-white uppercase transition hover:brightness-105 active:translate-y-[2px] active:border-b-0"
+                  >
+                    <div>4. Quá dễ</div>
+                    <div className="mt-0.5 text-[10px] opacity-85">Nhảy +2 cấp</div>
                   </button>
                 </div>
               </div>
@@ -755,7 +911,7 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
         )}
       </div>
 
-      {exercise !== 'flashcard' && (
+      {exercise !== 'flashcard' && !isSprint && (
         <div
           className={`fixed inset-x-0 bottom-0 z-40 border-t-2 transition-colors ${
             checkState === 'correct'
@@ -850,6 +1006,16 @@ export const ReviewSession: React.FC<ReviewSessionProps> = ({
                         : 'Lùi về Cấp 1'}
                     </span>
                   </div>
+                  {currentWord.synonyms && currentWord.synonyms.length > 0 && (
+                    <div className="mt-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                      🔁 Paraphrase: {currentWord.synonyms.join(', ')}
+                    </div>
+                  )}
+                  {currentWord.collocations && currentWord.collocations.length > 0 && (
+                    <div className="mt-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      🧩 Collocations: {currentWord.collocations.join(' • ')}
+                    </div>
+                  )}
                   {currentWord.mnemonic && (
                     <div className="mt-1 text-xs text-amber-800 dark:text-amber-300">
                       Mẹo nhớ: {currentWord.mnemonic}

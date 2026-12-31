@@ -1,7 +1,12 @@
-import { ExamAttemptRecord, MockExam } from '../types';
+import {
+  ExamAttemptRecord,
+  MockExam,
+  WrongQuestionRecord,
+} from '../types';
 
 const CUSTOM_EXAMS_KEY = 'lexiflow_custom_exams_v1';
 const EXAM_ATTEMPTS_KEY = 'lexiflow_exam_attempts_v1';
+const WRONG_QUESTIONS_KEY = 'lexiflow_wrong_questions_v1';
 
 export async function loadAllExams(): Promise<MockExam[]> {
   let builtIn: MockExam[] = [];
@@ -39,6 +44,10 @@ export function saveCustomExam(exam: MockExam): MockExam[] {
   return next;
 }
 
+export function replaceCustomExams(exams: MockExam[]): void {
+  localStorage.setItem(CUSTOM_EXAMS_KEY, JSON.stringify(exams));
+}
+
 export function deleteCustomExam(id: string): MockExam[] {
   const next = loadCustomExams().filter((e) => e.id !== id);
   localStorage.setItem(CUSTOM_EXAMS_KEY, JSON.stringify(next));
@@ -58,8 +67,64 @@ export function loadExamAttempts(): ExamAttemptRecord[] {
 
 export function saveExamAttempt(attempt: ExamAttemptRecord): ExamAttemptRecord[] {
   const existing = loadExamAttempts();
-  const next = [attempt, ...existing].slice(0, 50);
+  const next = [attempt, ...existing.filter((a) => a.id !== attempt.id)].slice(0, 50);
   localStorage.setItem(EXAM_ATTEMPTS_KEY, JSON.stringify(next));
+  return next;
+}
+
+export function replaceExamAttempts(attempts: ExamAttemptRecord[]): void {
+  localStorage.setItem(EXAM_ATTEMPTS_KEY, JSON.stringify(attempts.slice(0, 50)));
+}
+
+export function loadWrongQuestions(): WrongQuestionRecord[] {
+  try {
+    const raw = localStorage.getItem(WRONG_QUESTIONS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as WrongQuestionRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveWrongQuestions(records: WrongQuestionRecord[]): void {
+  localStorage.setItem(WRONG_QUESTIONS_KEY, JSON.stringify(records.slice(0, 200)));
+}
+
+export function upsertWrongQuestions(
+  incoming: Omit<WrongQuestionRecord, 'wrongCount' | 'lastMissedAt'>[]
+): WrongQuestionRecord[] {
+  const existing = loadWrongQuestions();
+  const map = new Map<string, WrongQuestionRecord>();
+  for (const item of existing) {
+    map.set(item.id, item);
+  }
+  const now = Date.now();
+  for (const item of incoming) {
+    const prev = map.get(item.id);
+    map.set(item.id, {
+      ...item,
+      wrongCount: (prev?.wrongCount || 0) + 1,
+      lastMissedAt: now,
+      mastered: false,
+    });
+  }
+  const next = Array.from(map.values())
+    .sort((a, b) => b.lastMissedAt - a.lastMissedAt)
+    .slice(0, 200);
+  saveWrongQuestions(next);
+  return next;
+}
+
+export function markWrongQuestionMastered(id: string, mastered = true): WrongQuestionRecord[] {
+  const next = loadWrongQuestions().map((q) => (q.id === id ? { ...q, mastered } : q));
+  saveWrongQuestions(next);
+  return next;
+}
+
+export function deleteWrongQuestion(id: string): WrongQuestionRecord[] {
+  const next = loadWrongQuestions().filter((q) => q.id !== id);
+  saveWrongQuestions(next);
   return next;
 }
 

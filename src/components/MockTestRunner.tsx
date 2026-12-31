@@ -28,6 +28,9 @@ import {
   Check,
   UserCheck,
   Volume1,
+  BookmarkPlus,
+  Highlighter,
+  Search,
 } from 'lucide-react';
 import {
   AiSkillFeedback,
@@ -35,8 +38,10 @@ import {
   ExamSkill,
   MockExam,
   VoiceAccent,
+  WrongQuestionRecord,
 } from '../types';
 import { speakText } from '../utils/speech';
+import { roundVstepScore } from '../utils/srs';
 import { gradeSpeakingTask, gradeWritingTask } from '../services/gemini';
 
 interface MockTestRunnerProps {
@@ -45,7 +50,12 @@ interface MockTestRunnerProps {
   accent: VoiceAccent;
   geminiApiKey: string;
   geminiModel: string;
+  initialAttempt?: ExamAttemptRecord;
   onSaveAttempt: (attempt: ExamAttemptRecord) => void;
+  onRecordWrongQuestions: (
+    wrongItems: Omit<WrongQuestionRecord, 'wrongCount' | 'lastMissedAt'>[]
+  ) => void;
+  onQuickAddWord: (rawWord: string, contextSentence?: string) => Promise<void>;
   onExit: () => void;
 }
 
@@ -135,10 +145,13 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
   accent,
   geminiApiKey,
   geminiModel,
+  initialAttempt,
   onSaveAttempt,
+  onRecordWrongQuestions,
+  onQuickAddWord,
   onExit,
 }) => {
-  const [phase, setPhase] = useState<ExamPhase>('lobby');
+  const [phase, setPhase] = useState<ExamPhase>(initialAttempt ? 'submitted' : 'lobby');
   const [examMode, setExamMode] = useState<ExamMode>('real');
   const [candidateName, setCandidateName] = useState('Thí sinh LexiFlow');
   const [candidateId] = useState(() => {
@@ -156,11 +169,24 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
   const [activeWritingIdx, setActiveWritingIdx] = useState(0);
   const [activeSpeakingIdx, setActiveSpeakingIdx] = useState(0);
 
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, number>>(initialAttempt?.answers || {});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
-  const [writingTexts, setWritingTexts] = useState<Record<string, string>>({});
-  const [speakingTexts, setSpeakingTexts] = useState<Record<string, string>>({});
+  const [writingTexts, setWritingTexts] = useState<Record<string, string>>(
+    initialAttempt?.writingTexts || {}
+  );
+  const [speakingTexts, setSpeakingTexts] = useState<Record<string, string>>(
+    initialAttempt?.speakingTexts || {}
+  );
   const [speakingAudioUrls, setSpeakingAudioUrls] = useState<Record<string, string>>({});
+
+  // Reading yellow highlights & selection 1-click SRS vocab saver
+  const [passageHighlights, setPassageHighlights] = useState<Record<string, string[]>>({});
+  const [activeEvidencePhrase, setActiveEvidencePhrase] = useState<string | null>(null);
+  const [selectedSnippet, setSelectedSnippet] = useState<{ text: string; context: string } | null>(
+    null
+  );
+  const [savingSnippet, setSavingSnippet] = useState(false);
+  const attemptIdRef = useRef<string>(initialAttempt?.id || `att-${Date.now()}`);
 
   const [playingSectionId, setPlayingSectionId] = useState<string | null>(null);
   const [audioPlayCounts, setAudioPlayCounts] = useState<Record<string, number>>({});
@@ -194,8 +220,12 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
 
   const [aiGrading, setAiGrading] = useState(false);
   const [aiError, setAiError] = useState('');
-  const [writingFeedback, setWritingFeedback] = useState<Record<string, AiSkillFeedback>>({});
-  const [speakingFeedback, setSpeakingFeedback] = useState<Record<string, AiSkillFeedback>>({});
+  const [writingFeedback, setWritingFeedback] = useState<Record<string, AiSkillFeedback>>(
+    initialAttempt?.writingFeedback || {}
+  );
+  const [speakingFeedback, setSpeakingFeedback] = useState<Record<string, AiSkillFeedback>>(
+    initialAttempt?.speakingFeedback || {}
+  );
 
   const listeningQuestions = useMemo(
     () =>
@@ -274,7 +304,12 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
   const runAiGrading = useCallback(async () => {
     if (!geminiApiKey) {
       setAiError('Vui lòng nhập Gemini API Key trong trang Cài đặt để AI chấm phần Viết & Nói.');
-      return { wAvg: null as number | null, sAvg: null as number | null };
+      return {
+        wAvg: null as number | null,
+        sAvg: null as number | null,
+        wResults: {} as Record<string, AiSkillFeedback>,
+        sResults: {} as Record<string, AiSkillFeedback>,
+      };
     }
     setAiGrading(true);
     setAiError('');
@@ -323,14 +358,26 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
         sScores.length > 0
           ? Math.round((sScores.reduce((a, b) => a + b, 0) / sScores.length) * 10) / 10
           : null;
-      return { wAvg, sAvg };
+      return { wAvg, sAvg, wResults, sResults };
     } catch (err) {
       setAiError(err instanceof Error ? err.message : 'Lỗi khi gọi Gemini AI chấm bài.');
-      return { wAvg: null, sAvg: null };
+      return { wAvg: null, sAvg: null, wResults, sResults };
     } finally {
       setAiGrading(false);
     }
   }, [exam, geminiApiKey, geminiModel, skills, speakingTexts, writingTexts]);
+
+  const computeOverallVstep = useCallback(
+    (wAvg: number | null, sAvg: number | null): number | null => {
+      if (exam.type !== 'VSTEP') return null;
+      const vals = [mcqStats.lScore, mcqStats.rScore, wAvg, sAvg].filter(
+        (v): v is number => v !== null
+      );
+      if (vals.length === 0) return null;
+      return roundVstepScore(vals.reduce((a, b) => a + b, 0) / vals.length);
+    },
+    [exam.type, mcqStats.lScore, mcqStats.rScore]
+  );
 
   const finalizeSubmit = useCallback(async () => {
     setShowSubmitModal(false);
@@ -341,8 +388,60 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
     setPhase('submitted');
     setShowScoreOverlay(true);
 
+    // Collect wrong MCQ questions into Mistake Bank
+    const missedItems: Omit<WrongQuestionRecord, 'wrongCount' | 'lastMissedAt'>[] = [];
+    if (skills.includes('listening')) {
+      for (const sec of exam.listening.sections) {
+        for (const q of sec.questions) {
+          if (answers[q.id] !== q.answer) {
+            missedItems.push({
+              id: `${exam.id}__${q.id}`,
+              examId: exam.id,
+              examTitle: exam.title,
+              examType: exam.type,
+              skill: 'listening',
+              sectionTitle: sec.title,
+              contextSnippet: sec.transcript.slice(0, 600),
+              question: q.question,
+              options: q.options,
+              correctAnswer: q.answer,
+              lastChosen: answers[q.id] ?? -1,
+              explanation: q.explanation,
+            });
+          }
+        }
+      }
+    }
+    if (skills.includes('reading')) {
+      for (const p of exam.reading.passages) {
+        for (const q of p.questions) {
+          if (answers[q.id] !== q.answer) {
+            missedItems.push({
+              id: `${exam.id}__${q.id}`,
+              examId: exam.id,
+              examTitle: exam.title,
+              examType: exam.type,
+              skill: 'reading',
+              sectionTitle: p.title,
+              contextSnippet: p.content.slice(0, 650),
+              question: q.question,
+              options: q.options,
+              correctAnswer: q.answer,
+              lastChosen: answers[q.id] ?? -1,
+              explanation: q.explanation,
+            });
+          }
+        }
+      }
+    }
+    if (missedItems.length > 0) {
+      onRecordWrongQuestions(missedItems);
+    }
+
     let wAvg: number | null = null;
     let sAvg: number | null = null;
+    let wFb: Record<string, AiSkillFeedback> = writingFeedback;
+    let sFb: Record<string, AiSkillFeedback> = speakingFeedback;
     const hasSubjective =
       (skills.includes('writing') &&
         Object.values(writingTexts).some((t) => t.trim().length >= 15)) ||
@@ -353,10 +452,12 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
       const graded = await runAiGrading();
       wAvg = graded.wAvg;
       sAvg = graded.sAvg;
+      wFb = graded.wResults;
+      sFb = graded.sResults;
     }
 
     onSaveAttempt({
-      id: `att-${Date.now()}`,
+      id: attemptIdRef.current,
       examId: exam.id,
       examTitle: exam.title,
       examType: exam.type,
@@ -371,16 +472,27 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
       readingScore: mcqStats.rScore,
       writingAvgScore: wAvg,
       speakingAvgScore: sAvg,
+      overallVstepScore: computeOverallVstep(wAvg, sAvg),
+      answers,
+      writingTexts,
+      speakingTexts,
+      writingFeedback: wFb,
+      speakingFeedback: sFb,
     });
   }, [
+    answers,
+    computeOverallVstep,
     exam,
     geminiApiKey,
     mcqStats,
+    onRecordWrongQuestions,
     onSaveAttempt,
     runAiGrading,
     skills,
+    speakingFeedback,
     speakingTexts,
     stopAllRecording,
+    writingFeedback,
     writingTexts,
   ]);
 
@@ -578,6 +690,90 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
     fontScale === 'sm' ? 'text-xs leading-relaxed' : fontScale === 'lg' ? 'text-base leading-8' : 'text-sm leading-7';
 
   const submitted = phase === 'submitted';
+
+  // Text selection listener for 1-click Save to SRS & Reading Yellow Highlighter
+  useEffect(() => {
+    if (phase === 'lobby') return;
+    const handleSelection = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
+      const raw = sel.toString().trim().replace(/\s+/g, ' ');
+      if (!raw || raw.length < 2 || raw.length > 60) return;
+      // Only trigger on English-looking selections
+      if (!/[a-zA-Z]{2,}/.test(raw)) return;
+      const anchorText = sel.anchorNode?.textContent || '';
+      setSelectedSnippet({ text: raw, context: anchorText.slice(0, 320) });
+    };
+    document.addEventListener('mouseup', handleSelection);
+    document.addEventListener('touchend', handleSelection);
+    return () => {
+      document.removeEventListener('mouseup', handleSelection);
+      document.removeEventListener('touchend', handleSelection);
+    };
+  }, [phase]);
+
+  const togglePassageHighlight = (passageId: string, phrase: string) => {
+    const clean = phrase.trim();
+    if (!clean) return;
+    setPassageHighlights((prev) => {
+      const existing = prev[passageId] || [];
+      const exists = existing.some((p) => p.toLowerCase() === clean.toLowerCase());
+      return {
+        ...prev,
+        [passageId]: exists
+          ? existing.filter((p) => p.toLowerCase() !== clean.toLowerCase())
+          : [...existing, clean],
+      };
+    });
+  };
+
+  const extractEvidencePhrase = (q: { evidenceQuote?: string; explanation: string }): string | null => {
+    if (q.evidenceQuote) return q.evidenceQuote;
+    const quoted = q.explanation.match(/[“"]([^”"]{6,120})[”"]/);
+    if (quoted?.[1]) return quoted[1];
+    return null;
+  };
+
+  const renderHighlightedPassage = (content: string, passageId: string) => {
+    const userHighlights = passageHighlights[passageId] || [];
+    const phrases = [
+      ...(activeEvidencePhrase ? [{ text: activeEvidencePhrase, kind: 'evidence' as const }] : []),
+      ...userHighlights.map((t) => ({ text: t, kind: 'user' as const })),
+    ].filter((p) => p.text.length >= 2);
+
+    if (phrases.length === 0) return content;
+
+    const escaped = phrases
+      .map((p) => p.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .sort((a, b) => b.length - a.length);
+    const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
+    const parts = content.split(regex);
+
+    return parts.map((part, idx) => {
+      const lower = part.toLowerCase();
+      if (activeEvidencePhrase && lower === activeEvidencePhrase.toLowerCase()) {
+        return (
+          <mark
+            key={idx}
+            className="rounded bg-emerald-300/80 px-1 py-0.5 font-semibold text-slate-950 ring-2 ring-emerald-500"
+          >
+            {part}
+          </mark>
+        );
+      }
+      if (userHighlights.some((h) => h.toLowerCase() === lower)) {
+        return (
+          <mark
+            key={idx}
+            className="rounded bg-amber-200/90 px-0.5 text-slate-950 dark:bg-amber-400/80"
+          >
+            {part}
+          </mark>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
+  };
 
   const renderAiFeedbackCard = (fb: AiSkillFeedback) => (
     <div className="mt-4 space-y-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/30">
@@ -1228,7 +1424,34 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
                 <button
                   type="button"
                   disabled={aiGrading}
-                  onClick={runAiGrading}
+                  onClick={async () => {
+                    const graded = await runAiGrading();
+                    onSaveAttempt({
+                      id: attemptIdRef.current,
+                      examId: exam.id,
+                      examTitle: exam.title,
+                      examType: exam.type,
+                      skillsTaken: skills,
+                      submittedAt: initialAttempt?.submittedAt || Date.now(),
+                      durationSeconds:
+                        initialAttempt?.durationSeconds ||
+                        Math.round((Date.now() - startedAtRef.current) / 1000),
+                      listeningCorrect: mcqStats.lCorrect,
+                      listeningTotal: mcqStats.lTotal,
+                      listeningScore: mcqStats.lScore,
+                      readingCorrect: mcqStats.rCorrect,
+                      readingTotal: mcqStats.rTotal,
+                      readingScore: mcqStats.rScore,
+                      writingAvgScore: graded.wAvg,
+                      speakingAvgScore: graded.sAvg,
+                      overallVstepScore: computeOverallVstep(graded.wAvg, graded.sAvg),
+                      answers,
+                      writingTexts,
+                      speakingTexts,
+                      writingFeedback: graded.wResults,
+                      speakingFeedback: graded.sResults,
+                    });
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50"
                 >
                   {aiGrading ? (
@@ -1375,7 +1598,12 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
                       <div className="mb-1 font-extrabold text-sky-800 dark:text-sky-300">
                         Transcript (Lời thoại băng nghe):
                       </div>
-                      <div className="whitespace-pre-line">{activeListeningSection.transcript}</div>
+                      <div className="whitespace-pre-line">
+                        {renderHighlightedPassage(
+                          activeListeningSection.transcript,
+                          activeListeningSection.id
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1470,15 +1698,36 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
                         </div>
 
                         {submitted && (
-                          <div className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
-                            {chosen === q.answer ? (
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                            ) : (
-                              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                          <div className="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+                            <div className="flex items-start gap-2">
+                              {chosen === q.answer ? (
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                              ) : (
+                                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                              )}
+                              <span>
+                                <strong>Đáp án {String.fromCharCode(65 + q.answer)}:</strong> {q.explanation}
+                              </span>
+                            </div>
+                            {q.paraphraseNote && (
+                              <div className="pl-6 font-semibold text-indigo-700 dark:text-indigo-300">
+                                🔁 Paraphrase: {q.paraphraseNote}
+                              </div>
                             )}
-                            <span>
-                              <strong>Đáp án {String.fromCharCode(65 + q.answer)}:</strong> {q.explanation}
-                            </span>
+                            {extractEvidencePhrase(q) && (
+                              <div className="pl-6">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveEvidencePhrase(extractEvidencePhrase(q))
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                >
+                                  <Search className="h-3 w-3" />
+                                  Đánh dấu dẫn chứng
+                                </button>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -1524,9 +1773,28 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
               {/* Left Pane: Passage */}
               <div className="min-h-0 overflow-y-auto bg-white p-5 sm:p-7 dark:bg-slate-900">
                 <div className="mx-auto max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    <FileText className="h-3.5 w-3.5" />
-                    {activeReadingPassage.partLabel || `Passage ${activeReadingIdx + 1}`}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      <FileText className="h-3.5 w-3.5" />
+                      {activeReadingPassage.partLabel || `Passage ${activeReadingIdx + 1}`}
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                      <span>Bôi đen từ để Lưu SRS / Bôi vàng</span>
+                      {(passageHighlights[activeReadingPassage.id]?.length || 0) > 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPassageHighlights((prev) => ({
+                              ...prev,
+                              [activeReadingPassage.id]: [],
+                            }))
+                          }
+                          className="rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-800 hover:bg-amber-200 dark:bg-amber-950/60 dark:text-amber-300"
+                        >
+                          Xóa bôi vàng ({passageHighlights[activeReadingPassage.id].length})
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-white">
                     {activeReadingPassage.title}
@@ -1534,7 +1802,7 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
                   <div
                     className={`mt-4 whitespace-pre-line font-serif text-slate-800 selection:bg-amber-200 dark:text-slate-200 dark:selection:bg-amber-700 ${textSizeClass}`}
                   >
-                    {activeReadingPassage.content}
+                    {renderHighlightedPassage(activeReadingPassage.content, activeReadingPassage.id)}
                   </div>
                 </div>
               </div>
@@ -1620,15 +1888,36 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
                         </div>
 
                         {submitted && (
-                          <div className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
-                            {chosen === q.answer ? (
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                            ) : (
-                              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                          <div className="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+                            <div className="flex items-start gap-2">
+                              {chosen === q.answer ? (
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                              ) : (
+                                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                              )}
+                              <span>
+                                <strong>Đáp án {String.fromCharCode(65 + q.answer)}:</strong> {q.explanation}
+                              </span>
+                            </div>
+                            {q.paraphraseNote && (
+                              <div className="pl-6 font-semibold text-indigo-700 dark:text-indigo-300">
+                                🔁 Paraphrase: {q.paraphraseNote}
+                              </div>
                             )}
-                            <span>
-                              <strong>Đáp án {String.fromCharCode(65 + q.answer)}:</strong> {q.explanation}
-                            </span>
+                            {extractEvidencePhrase(q) && (
+                              <div className="pl-6">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveEvidencePhrase(extractEvidencePhrase(q))
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300"
+                                >
+                                  <Search className="h-3 w-3" />
+                                  Đánh dấu dẫn chứng
+                                </button>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -2052,6 +2341,65 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
             </button>
           </div>
         </footer>
+      )}
+
+      {/* FLOATING 1-CLICK VOCAB SAVER & HIGHLIGHTER BAR */}
+      {selectedSnippet && (
+        <div className="fixed bottom-16 left-1/2 z-50 flex max-w-[95vw] -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border-2 border-[#1CB0F6] bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-2xl">
+          <span className="max-w-[180px] truncate text-amber-300">“{selectedSnippet.text}”</span>
+          <button
+            type="button"
+            onClick={() => speakText(selectedSnippet.text, accent, 1.0)}
+            className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 hover:bg-white/25"
+          >
+            <Volume2 className="h-3.5 w-3.5" />
+            Nghe
+          </button>
+          {activeSkill === 'reading' && activeReadingPassage && (
+            <button
+              type="button"
+              onClick={() => {
+                togglePassageHighlight(activeReadingPassage.id, selectedSnippet.text);
+                setSelectedSnippet(null);
+                window.getSelection()?.removeAllRanges();
+              }}
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-slate-950 hover:bg-amber-300"
+            >
+              <Highlighter className="h-3.5 w-3.5" />
+              Bôi vàng
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={savingSnippet}
+            onClick={async () => {
+              setSavingSnippet(true);
+              try {
+                await onQuickAddWord(selectedSnippet.text, selectedSnippet.context);
+                setSelectedSnippet(null);
+                window.getSelection()?.removeAllRanges();
+              } finally {
+                setSavingSnippet(false);
+              }
+            }}
+            className="inline-flex items-center gap-1 rounded-lg bg-[#58CC02] px-2.5 py-1 text-white hover:brightness-105 disabled:opacity-50"
+          >
+            {savingSnippet ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <BookmarkPlus className="h-3.5 w-3.5" />
+            )}
+            Lưu vào Sổ tay SRS
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSnippet(null)}
+            className="rounded px-1.5 py-0.5 text-slate-400 hover:text-white"
+            title="Đóng"
+          >
+            ✕
+          </button>
+        </div>
       )}
 
       {/* SUBMIT CONFIRMATION MODAL */}

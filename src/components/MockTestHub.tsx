@@ -11,14 +11,17 @@ import {
   History,
   FileCheck2,
   Clock,
+  Eye,
 } from 'lucide-react';
 import { ExamAttemptRecord, ExamSkill, ExamType, MockExam } from '../types';
 import { buildExamTemplateJson, validateImportedExam } from '../services/examStorage';
+import { getVstepBandLabel } from '../utils/srs';
 
 interface MockTestHubProps {
   exams: MockExam[];
   attempts: ExamAttemptRecord[];
   onStartExam: (exam: MockExam, skills: ExamSkill[]) => void;
+  onReviewAttempt: (attempt: ExamAttemptRecord) => void;
   onImportExams: (exams: MockExam[]) => void;
   onDeleteCustomExam: (id: string) => void;
 }
@@ -29,6 +32,7 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({
   exams,
   attempts,
   onStartExam,
+  onReviewAttempt,
   onImportExams,
   onDeleteCustomExam,
 }) => {
@@ -207,7 +211,14 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 text-xs font-extrabold">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                  {att.overallVstepScore !== undefined && att.overallVstepScore !== null && (
+                    <span
+                      className={`rounded-xl px-3 py-1.5 ${getVstepBandLabel(att.overallVstepScore).color}`}
+                    >
+                      Tổng VSTEP: {att.overallVstepScore.toFixed(1)} ({getVstepBandLabel(att.overallVstepScore).band})
+                    </span>
+                  )}
                   {att.listeningScore !== null && (
                     <span className="rounded-xl bg-[#1CB0F6]/15 px-3 py-1.5 text-[#1899D6]">
                       Nghe: {att.listeningCorrect}/{att.listeningTotal} ({att.listeningScore})
@@ -227,6 +238,16 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({
                     <span className="rounded-xl bg-[#FF9600]/15 px-3 py-1.5 text-[#CC7800]">
                       Nói AI: {att.speakingAvgScore}
                     </span>
+                  )}
+                  {att.answers && (
+                    <button
+                      type="button"
+                      onClick={() => onReviewAttempt(att)}
+                      className="inline-flex items-center gap-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-extrabold text-slate-700 hover:border-[#1CB0F6] hover:text-[#1899D6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Xem lại bài
+                    </button>
                   )}
                 </div>
               </div>
