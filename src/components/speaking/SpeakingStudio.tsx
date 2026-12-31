@@ -46,6 +46,7 @@ import { NATIVE_SURVIVAL_PATTERNS } from '../../data/speakingScenarios';
 import {
   continueSpeakingDialogue,
   evaluateSpeakingSession,
+  hasUsableAi,
   translateIdeaToNativeEnglish,
 } from '../../services/gemini';
 import {
@@ -595,7 +596,7 @@ export const SpeakingStudio: React.FC<SpeakingStudioProps> = ({
       const cleaned = rawText.trim();
       if (!cleaned || isAiThinking) return;
 
-      if (!geminiApiKey) {
+      if (!hasUsableAi(geminiApiKey)) {
         setErrorMsg('Chưa có Gemini API Key. Hãy vào Cài đặt nhập API Key để AI trò chuyện 1:1.');
         return;
       }
@@ -773,7 +774,7 @@ export const SpeakingStudio: React.FC<SpeakingStudioProps> = ({
   // Vietnamese Idea -> Native English Translator
   const handleTranslateIdea = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ideaInput.trim() || !geminiApiKey) return;
+    if (!ideaInput.trim() || !hasUsableAi(geminiApiKey)) return;
     setIdeaLoading(true);
     try {
       const lastAi = [...turns].reverse().find((t) => t.role === 'ai')?.textEn || scenario.openingLineEn;
@@ -824,7 +825,7 @@ export const SpeakingStudio: React.FC<SpeakingStudioProps> = ({
       turns,
     };
 
-    if (userTurns.length === 0 || !geminiApiKey) {
+    if (userTurns.length === 0 || !hasUsableAi(geminiApiKey)) {
       onFinishSession(baseSession);
       return;
     }

@@ -52,6 +52,28 @@ export interface QuickLookupResult {
 }
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
+export function normalizeGeminiModel(model?: string): string {
+  const m = (model || '').trim();
+  if (!m || m.startsWith('gemini-2.')) {
+    return DEFAULT_GEMINI_MODEL;
+  }
+  return m;
+}
+
+export function getAiProxyUrl(): string {
+  const configured = (import.meta.env.VITE_AI_PROXY_URL as string | undefined)?.trim();
+  return configured || '/api/gemini';
+}
+
+export function isSharedAiEnabled(): boolean {
+  return (import.meta.env.VITE_DISABLE_SHARED_AI as string | undefined) !== 'true';
+}
+
+export function hasUsableAi(personalApiKey?: string): boolean {
+  return Boolean(personalApiKey?.trim()) || isSharedAiEnabled();
+}
 
 async function callGeminiJson<T>(
   apiKey: string,
@@ -59,31 +81,61 @@ async function callGeminiJson<T>(
   prompt: string,
   temperature = 0.4
 ): Promise<T> {
-  if (!apiKey.trim()) {
-    throw new Error('Vui lòng nhập Gemini API Key trong trang Cài đặt.');
+  const resolvedModel = normalizeGeminiModel(model);
+  const trimmedKey = apiKey.trim();
+  let text: string | undefined;
+
+  if (trimmedKey) {
+    const url = `${GEMINI_ENDPOINT}/${encodeURIComponent(resolvedModel)}:generateContent?key=${encodeURIComponent(trimmedKey)}`;
+    const generationConfig: Record<string, unknown> = {
+      responseMimeType: 'application/json',
+    };
+    if (resolvedModel === 'gemini-3.5-flash-lite') {
+      generationConfig.temperature = temperature;
+    }
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig,
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Gemini API lỗi (${response.status}): ${errText.slice(0, 200)}`);
+    }
+
+    const data = await response.json();
+    text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  } else {
+    if (!isSharedAiEnabled()) {
+      throw new Error('Vui lòng nhập Gemini API Key trong trang Cài đặt.');
+    }
+
+    const proxyUrl = getAiProxyUrl();
+    const response = await fetch(proxyUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: resolvedModel, prompt, temperature }),
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(
+        'Backend AI proxy (/api/gemini) chưa sẵn sàng trên tên miền này. Hãy mở bản web trên Vercel hoặc cấu hình VITE_AI_PROXY_URL (hoặc nhập API Key cá nhân trong Cài đặt).'
+      );
+    }
+
+    const data = (await response.json()) as { text?: string; error?: string };
+    if (!response.ok) {
+      throw new Error(data.error || `Backend AI lỗi (${response.status})`);
+    }
+    text = data.text;
   }
 
-  const url = `${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature,
-      },
-    }),
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini API lỗi (${response.status}): ${errText.slice(0, 200)}`);
-  }
-
-  const data = await response.json();
-  const text: string | undefined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) {
     throw new Error('Gemini API không trả về dữ liệu hợp lệ.');
   }
@@ -95,7 +147,7 @@ async function callGeminiJson<T>(
 export async function enrichVocabBatch(
   words: VocabWord[],
   apiKey: string,
-  model = 'gemini-2.5-flash',
+  model = DEFAULT_GEMINI_MODEL,
   onProgress?: (done: number, total: number) => void
 ): Promise<Map<string, GeminiEnrichmentResult>> {
   const results = new Map<string, GeminiEnrichmentResult>();
@@ -153,7 +205,7 @@ export async function quickLookupWord(
   rawWord: string,
   contextSentence: string,
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<QuickLookupResult> {
   const prompt = `Bạn là giáo viên luyện thi VSTEP cho người Việt.
 Hãy tra nghĩa và tạo thẻ từ vựng cho từ/cụm từ: "${rawWord}"
@@ -181,7 +233,7 @@ Trả về đúng 1 JSON object:
 export async function generateLeechMnemonic(
   word: VocabWord,
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<string> {
   const prompt = `Người học tiếng Anh Việt Nam đang liên tục quên từ sau:
 Từ: "${word.word}" (${word.pos || 'từ vựng'}) - Nghĩa: "${word.meaning}"
@@ -197,7 +249,7 @@ export async function gradeWritingTask(
   task: ExamWritingTask,
   userText: string,
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<AiSkillFeedback> {
   const maxScore = examType === 'VSTEP' ? 10 : 200;
   const rubric =
@@ -246,7 +298,7 @@ export async function gradeSpeakingTask(
   task: ExamSpeakingTask,
   transcript: string,
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<AiSkillFeedback> {
   const maxScore = examType === 'VSTEP' ? 10 : 200;
   const rubric =
@@ -294,7 +346,7 @@ export async function generateReadingDrillFromVocab(
   words: VocabWord[],
   targetBand: VstepBandTarget,
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<GeneratedReadingDrill> {
   const wordList = words.map((w) => `${w.word} (${w.meaning})`).join(', ');
   const prompt = `Bạn là chuyên gia ra đề thi VSTEP (${targetBand}).
@@ -329,7 +381,7 @@ export async function generateWritingDrillFromVocab(
   targetBand: VstepBandTarget,
   taskType: 'Task 1 (Email/Letter)' | 'Task 2 (Essay)',
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<GeneratedWritingDrill> {
   const wordList = words.map((w) => `${w.word} (${w.meaning})`).join(', ');
   const minWords = taskType.includes('Task 1') ? 120 : 250;
@@ -354,7 +406,7 @@ export async function generateSpeakingDrillFromVocab(
   targetBand: VstepBandTarget,
   part: 'Part 2 (Solution Discussion)' | 'Part 3 (Topic Development)',
   apiKey: string,
-  model = 'gemini-2.5-flash'
+  model = DEFAULT_GEMINI_MODEL
 ): Promise<GeneratedSpeakingDrill> {
   const wordList = words.map((w) => `${w.word} (${w.meaning})`).join(', ');
   const isPart2 = part.includes('Part 2');
@@ -405,7 +457,7 @@ export async function continueSpeakingDialogue(params: {
     completedMissionIds,
     targetVocab,
     apiKey,
-    model = 'gemini-2.5-flash',
+    model = DEFAULT_GEMINI_MODEL,
   } = params;
 
   const recentTranscript = history
@@ -509,7 +561,7 @@ export async function generateCustomSpeakingScenario(params: {
     styleMode,
     targetVocab = [],
     apiKey,
-    model = 'gemini-2.5-flash',
+    model = DEFAULT_GEMINI_MODEL,
   } = params;
 
   const prompt = `Bạn là chuyên gia thiết kế bài luyện nói tiếng Anh giao tiếp bản xứ & VSTEP cho người Việt.
@@ -582,7 +634,7 @@ export async function translateIdeaToNativeEnglish(params: {
   apiKey: string;
   model?: string;
 }): Promise<{ options: StarterHint[] }> {
-  const { vietnameseIdea, lastAiMessage, scenarioContext, apiKey, model = 'gemini-2.5-flash' } =
+  const { vietnameseIdea, lastAiMessage, scenarioContext, apiKey, model = DEFAULT_GEMINI_MODEL } =
     params;
 
   const prompt = `Người học tiếng Anh Việt Nam đang trong cuộc hội thoại và muốn diễn đạt ý sau sang tiếng Anh tự nhiên:
@@ -621,7 +673,7 @@ export async function evaluateSpeakingSession(params: {
     completedMissions,
     targetVocabUsed,
     apiKey,
-    model = 'gemini-2.5-flash',
+    model = DEFAULT_GEMINI_MODEL,
   } = params;
 
   const transcript = turns

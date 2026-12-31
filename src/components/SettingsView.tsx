@@ -15,6 +15,7 @@ import {
 import { User } from 'firebase/auth';
 import { AppSettings, ThemeMode, VoiceAccent, VstepBandTarget } from '../types';
 import { speakText } from '../utils/speech';
+import { isSharedAiEnabled } from '../services/gemini';
 
 interface SettingsViewProps {
   settings: AppSettings;
@@ -131,28 +132,43 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2.5">
-          <KeyRound className="h-5 w-5 text-indigo-500" />
-          <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Gemini AI API Key
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Lưu cục bộ trên trình duyệt của bạn, chỉ gửi trực tiếp tới Google Gemini API
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <KeyRound className="h-5 w-5 text-indigo-500" />
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Gemini AI (Dùng chung & Cá nhân)
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {isSharedAiEnabled()
+                  ? 'Hệ thống đã tích hợp AI dùng chung qua backend — bạn có thể dùng ngay không cần nhập key'
+                  : 'Lưu cục bộ trên trình duyệt của bạn, chỉ gửi trực tiếp tới Google Gemini API'}
+              </p>
+            </div>
           </div>
+          {isSharedAiEnabled() && (
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                localSettings.geminiApiKey.trim()
+                  ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+              }`}
+            >
+              {localSettings.geminiApiKey.trim() ? 'Đang ưu tiên Key cá nhân' : 'Đang dùng AI chung'}
+            </span>
+          )}
         </div>
 
         <div className="mt-4 space-y-3">
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-              API Key cá nhân
+              API Key cá nhân (tùy chọn — để trống để dùng AI chung của hệ thống)
             </label>
             <input
               type="password"
               value={localSettings.geminiApiKey}
               onChange={(e) => updateField('geminiApiKey', e.target.value)}
-              placeholder="AIzaSy..."
+              placeholder="Để trống để dùng AI chung, hoặc nhập AIzaSy... riêng của bạn"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
             />
           </div>
@@ -166,9 +182,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               onChange={(e) => updateField('geminiModel', e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
             >
-              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Nhanh, tối ưu quota)</option>
-              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Ví dụ sâu sắc, tự nhiên)</option>
-              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Mặc định — Nhanh, tối ưu quota)</option>
+              <option value="gemini-3.5-flash">Gemini 3.5 Flash (Sâu sắc, chấm bài & hội thoại mượt)</option>
             </select>
           </div>
         </div>

@@ -50,6 +50,7 @@ import {
   generateWritingDrillFromVocab,
   gradeSpeakingTask,
   gradeWritingTask,
+  hasUsableAi,
 } from '../services/gemini';
 import { isLeech } from '../utils/srs';
 import { speakText } from '../utils/speech';
@@ -298,7 +299,7 @@ export const VstepAccelerator: React.FC<VstepAcceleratorProps> = ({
   };
 
   const handleGradeMicroDrill = async () => {
-    if (!geminiApiKey) {
+    if (!hasUsableAi(geminiApiKey)) {
       setDrillError('Hãy nhập Gemini API Key trong tab Cài đặt để AI chấm bài ngay.');
       return;
     }
@@ -360,7 +361,7 @@ export const VstepAccelerator: React.FC<VstepAcceleratorProps> = ({
   }, [words, genPool, genTopic]);
 
   const handleGenerateTargetedDrill = async () => {
-    if (!geminiApiKey) {
+    if (!hasUsableAi(geminiApiKey)) {
       setGenError('Vui lòng nhập Gemini API Key trong tab Cài đặt để dùng AI tạo đề.');
       return;
     }

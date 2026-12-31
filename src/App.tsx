@@ -76,6 +76,7 @@ import {
 import {
   enrichVocabBatch,
   generateLeechMnemonic,
+  hasUsableAi,
   quickLookupWord,
 } from './services/gemini';
 import { applyReviewRating, getTodayKey, isDue, isLeech } from './utils/srs';
@@ -377,7 +378,7 @@ export function App() {
       return;
     }
 
-    if (settings.geminiApiKey) {
+    if (hasUsableAi(settings.geminiApiKey)) {
       try {
         const looked = await quickLookupWord(
           clean,
@@ -423,7 +424,7 @@ export function App() {
   };
 
   const handleEnrichWords = async (targetWords: VocabWord[]) => {
-    if (!settings.geminiApiKey) {
+    if (!hasUsableAi(settings.geminiApiKey)) {
       showToast('Hãy nhập Gemini API Key trong Cài đặt trước.');
       return;
     }
@@ -474,7 +475,7 @@ export function App() {
   };
 
   const handleGenerateMnemonic = async (word: VocabWord) => {
-    if (!settings.geminiApiKey) {
+    if (!hasUsableAi(settings.geminiApiKey)) {
       showToast('Hãy nhập Gemini API Key trong Cài đặt trước.');
       return;
     }
@@ -515,7 +516,7 @@ export function App() {
       return next;
     });
 
-    if (autoEnrich && settings.geminiApiKey) {
+    if (autoEnrich && hasUsableAi(settings.geminiApiKey)) {
       await handleEnrichWords(newWords);
     }
   };
@@ -786,7 +787,7 @@ export function App() {
                   allWords={words}
                   mode={activeReview.mode}
                   accent={settings.voiceAccent}
-                  hasApiKey={Boolean(settings.geminiApiKey)}
+                  hasApiKey={hasUsableAi(settings.geminiApiKey)}
                   onAnswerWord={handleAnswerWord}
                   onEnrichWords={handleEnrichWords}
                   onGenerateMnemonic={handleGenerateMnemonic}
@@ -848,7 +849,7 @@ export function App() {
                     <Notebook
                       words={words}
                       accent={settings.voiceAccent}
-                      hasApiKey={Boolean(settings.geminiApiKey)}
+                      hasApiKey={hasUsableAi(settings.geminiApiKey)}
                       initialFilter={notebookFilter}
                       onAddWord={handleAddWord}
                       onUpdateWord={handleUpdateWord}
@@ -886,7 +887,7 @@ export function App() {
                   {tab === 'import' && (
                     <ImportExport
                       words={words}
-                      hasApiKey={Boolean(settings.geminiApiKey)}
+                      hasApiKey={hasUsableAi(settings.geminiApiKey)}
                       enrichingProgress={enrichingProgress}
                       importHistory={importHistory}
                       onImportWords={handleImportWords}

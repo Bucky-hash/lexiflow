@@ -13,7 +13,7 @@ const IMPORT_HISTORY_KEY = 'lexiflow_import_history_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   geminiApiKey: '',
-  geminiModel: 'gemini-2.5-flash',
+  geminiModel: 'gemini-3.5-flash-lite',
   voiceAccent: 'en-US',
   theme: 'light',
   sessionSize: 50,
@@ -128,12 +128,20 @@ export function loadSettings(): AppSettings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const merged: AppSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    let needsSave = false;
+    if (!merged.geminiModel || merged.geminiModel.startsWith('gemini-2.')) {
+      merged.geminiModel = 'gemini-3.5-flash-lite';
+      needsSave = true;
+    }
     if (localStorage.getItem(LIGHT_DEFAULT_MIGRATED_KEY) !== '1') {
       if (merged.theme === 'system') {
         merged.theme = 'light';
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+        needsSave = true;
       }
       localStorage.setItem(LIGHT_DEFAULT_MIGRATED_KEY, '1');
+    }
+    if (needsSave) {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
     }
     return merged;
   } catch {

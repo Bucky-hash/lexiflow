@@ -29,7 +29,7 @@ import {
   VoiceAccent,
 } from '../../types';
 import { SPEAKING_SCENARIOS } from '../../data/speakingScenarios';
-import { generateCustomSpeakingScenario } from '../../services/gemini';
+import { generateCustomSpeakingScenario, hasUsableAi } from '../../services/gemini';
 import { isDue } from '../../utils/srs';
 
 interface SpeakingHubProps {
@@ -163,7 +163,7 @@ export const SpeakingHub: React.FC<SpeakingHubProps> = ({
   const handleCreateCustom = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customTopic.trim()) return;
-    if (!geminiApiKey) {
+    if (!hasUsableAi(geminiApiKey)) {
       setCustomError('Vui lòng nhập Gemini API Key trong tab Cài đặt trước khi tạo kịch bản AI.');
       return;
     }
@@ -238,7 +238,7 @@ export const SpeakingHub: React.FC<SpeakingHubProps> = ({
           </div>
         </div>
 
-        {!geminiApiKey && (
+        {!hasUsableAi(geminiApiKey) && (
           <div className="mt-4 flex items-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/15 px-4 py-2.5 text-xs font-semibold text-amber-200">
             <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
             <span>

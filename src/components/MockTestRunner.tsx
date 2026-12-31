@@ -42,7 +42,7 @@ import {
 } from '../types';
 import { speakText } from '../utils/speech';
 import { roundVstepScore } from '../utils/srs';
-import { gradeSpeakingTask, gradeWritingTask } from '../services/gemini';
+import { gradeSpeakingTask, gradeWritingTask, hasUsableAi } from '../services/gemini';
 
 interface MockTestRunnerProps {
   exam: MockExam;
@@ -302,7 +302,7 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
   };
 
   const runAiGrading = useCallback(async () => {
-    if (!geminiApiKey) {
+    if (!hasUsableAi(geminiApiKey)) {
       setAiError('Vui lòng nhập Gemini API Key trong trang Cài đặt để AI chấm phần Viết & Nói.');
       return {
         wAvg: null as number | null,
@@ -448,7 +448,7 @@ export const MockTestRunner: React.FC<MockTestRunnerProps> = ({
       (skills.includes('speaking') &&
         Object.values(speakingTexts).some((t) => t.trim().length >= 10));
 
-    if (hasSubjective && geminiApiKey) {
+    if (hasSubjective && hasUsableAi(geminiApiKey)) {
       const graded = await runAiGrading();
       wAvg = graded.wAvg;
       sAvg = graded.sAvg;
